@@ -1,0 +1,14 @@
+875.33 MENU baseline P=003b0174 index=0 array=005529e8 class=00380968 label=Berethor
+875.33 MENU baseline P=003b0464 index=0 array=00552b60 class=00380920 label=Attack
+879.36 MENU P=003b0464 index=1 array=00552b60 class=00380920 label=Taunt Foe hint=Exclusively draw an enemy into combat.
+879.36 SPEAK! Taunt Foe
+879.36 SPEAK  Exclusively draw an enemy into combat.
+880.04 MENU P=003b0464 index=2 array=00552b60 class=00380920 label=Skip hint=Skip this turn in the battle queue.
+880.04 SPEAK! Skip
+880.04 SPEAK  Skip this turn in the battle queue.
+880.76 MENU P=003b0464 index=1 array=00552b60 class=00380920 label=Taunt Foe hint=Exclusively draw an enemy into combat.
+880.76 SPEAK! Taunt Foe
+880.76 SPEAK  Exclusively draw an enemy into combat.
+882.68 MENU P=003b0464 index=0 array=00552b60 class=00380920 label=Attack hint=Attack a single target.
+882.68 SPEAK! Attack
+882.68 SPEAK  Attack a single target.

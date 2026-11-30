@@ -1,0 +1,27 @@
+542.34 MENU baseline P=003b1da0 iMain.UpdateMainItem index=0 class=00380e98 label=Stats
+542.34 MENU baseline P=003b1e28 iNavm.UpdateMainItem index=0 class=00380e98 label=Menu
+542.34 MENU baseline P=003b1f28 iMain.UpdatePartyItem index=0 class=00380e50 label=Berethor, здоровье 177/177, очки действий 65/65
+542.34 MENU baseline P=003b4088 iPopup.UpdateMenuItem index=1 class=00380720 label=No
+544.40 MENU P=003b1da0 iMain.UpdateMainItem index=1 array=00527150 class=00380e98 label=Equip hint=
+544.40 SPEAK  Equip
+545.12 MENU P=003b1da0 iMain.UpdateMainItem index=2 array=00527150 class=00380e98 label=Use Item hint=
+545.13 SPEAK! Use Item
+545.85 MENU P=003b1da0 iMain.UpdateMainItem index=3 array=00527150 class=00380e98 label=Skills hint=
+545.85 SPEAK! Skills
+546.57 MENU P=003b1da0 iMain.UpdateMainItem index=4 array=00527150 class=00380e98 label=Quests hint=
+546.57 SPEAK! Quests
+547.35 MENU P=003b1da0 iMain.UpdateMainItem index=5 array=00527150 class=00380e98 label=Scene hint=
+547.35 SPEAK! Scene
+548.07 MENU P=003b1da0 iMain.UpdateMainItem index=6 array=00527150 class=00380e98 label=Options hint=
+548.07 SPEAK! Options
+548.79 MENU P=003b1e28 iNavm.UpdateMainItem index=7 array=00526ed0 class=00380e98 label=Options hint=
+548.84 MENU P=003b29f8 iOptions.UpdateOptionsItem index=0 array=005119c8 class=00380bc8 label=Audio: Stereo hint=Set Audio to Stereo or Mono
+548.84 SPEAK! Audio: Stereo
+548.84 SPEAK  Set Audio to Stereo or Mono
+552.60 MENU P=003b29f8 iOptions.UpdateOptionsItem index=1 array=005119c8 class=00380bc8 label=Subtitles: Off hint=Turn subtitles on or off
+552.60 SPEAK! Subtitles: Off
+552.60 SPEAK  Turn subtitles on or off
+553.32 MENU P=003b1e28 iNavm.UpdateMainItem index=0 array=00526ed0 class=00380e98 label=Menu hint=
+553.32 SPEAK! Menu
+556.20 MENU P=003b1da0 iMain.UpdateMainItem index=5 array=00527150 class=00380e98 label=Scene hint=
+556.20 SPEAK! Scene

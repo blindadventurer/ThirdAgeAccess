@@ -1,0 +1,7 @@
+Trigger_fourthgate2witch_tr	3.0	136.5	162.4	PositionInWorld_Witch	41.00	138.56	160.01
+Trigger_secondgate2thirdgat	72.4	38.0	249.9	PositionInWorld_ThirdGate	91.01	64.61	-48.35
+Trigger_teleport_alley	176.7	14.7	163.3	PositionInWorld_Alley	191.76	16.06	167.54
+Trigger_teleport_home_persi	197.4	4.1	88.9	PositionInWorld_Home	181.30	14.40	129.80
+Trigger_teleport_siege	207.8	23.0	202.6	PositionInWorld_Secondgate	107.89	33.85	252.84
+Trigger_teleport_tree	62.7	139.5	138.5	PositionInWorld_Hall	-45.95	238.69	73.08
+Trigger_thirdgate2fourthgat	-1.3	88.0	-63.7	PositionInWorld_Fourthgate	-48.15	127.29	197.64

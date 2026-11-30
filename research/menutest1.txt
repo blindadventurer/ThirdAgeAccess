@@ -1,0 +1,28 @@
+757.57 MENU baseline P=003b4364 index=0 array=004b09c8 class=00380558 label=New Game
+757.57 MENU baseline P=003b4470 index=1 array=004bb388 class=003804c8 label=Português
+759.69 MENU P=003b4470 index=2 array=004bb388 class=003804c8 label=Polski hint=
+759.69 SPEAK! Polski
+760.41 MENU P=003b4470 index=3 array=004bb388 class=003804c8 label=Svenska hint=
+760.41 SPEAK! Svenska
+761.13 MENU P=003b4470 index=2 array=004bb388 class=003804c8 label=Polski hint=
+761.13 SPEAK! Polski
+761.85 MENU P=003b4470 index=1 array=004bb388 class=003804c8 label=Português hint=
+761.85 SPEAK! Português
+764.99 MENU P=003b4088 index=0 array=004bd1f0 class=00380720 label=Tentar Novamente hint=
+764.99 SPEAK! Tentar Novamente
+765.35 MENU P=003b4088 index=1 array=004bd1f0 class=00380720 label=Continuar hint=
+765.35 SPEAK! Continuar
+803.97 MENU P=003b4470 index=0 array=004bb388 class=003804c8 label=English hint=
+803.97 SPEAK! English
+807.15 MENU P=003b4088 index=0 array=004bd1b8 class=00380720 label=Retry hint=
+807.15 SPEAK! Retry
+807.51 MENU P=003b4088 index=1 array=004bd1b8 class=00380720 label=Continue hint=
+807.51 SPEAK! Continue
+834.46 MENU P=003b4364 index=1 array=004b09c8 class=00380558 label=Load Game hint=
+834.46 SPEAK! Load Game
+835.18 MENU P=003b4364 index=2 array=004b09c8 class=00380558 label=More hint=
+835.18 SPEAK! More
+835.90 MENU P=003b4364 index=1 array=004b09c8 class=00380558 label=Load Game hint=
+835.90 SPEAK! Load Game
+836.62 MENU P=003b4364 index=0 array=004b09c8 class=00380558 label=New Game hint=
+836.62 SPEAK! New Game

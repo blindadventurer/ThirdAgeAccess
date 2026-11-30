@@ -1,0 +1,8 @@
+496.62 MESSAGE You received an Epic Scene from Middle-earth. View it now?
+496.62 SPEAK  You received an Epic Scene from Middle-earth. View it now?
+496.67 MENU P=003b4088 iPopup.UpdateMenuItem index=0 array=004c32d0 class=00380720 label=Yes hint=
+496.67 SPEAK  Yes
+501.39 MENU P=003b4088 iPopup.UpdateMenuItem index=1 array=004c32d0 class=00380720 label=No hint=
+501.39 SPEAK! No
+502.11 MENU P=003b4088 iPopup.UpdateMenuItem index=0 array=004c32d0 class=00380720 label=Yes hint=
+502.11 SPEAK! Yes

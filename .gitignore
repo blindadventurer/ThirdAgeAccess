@@ -1,0 +1,43 @@
+# Local git for the mod's code and notes only (2026-11-30). No remote: nothing here leaves this PC.
+
+# The emulator copies (program files, BIOS, memory cards, savestates, settings) and downloads
+/pcsx2/
+/tools/pcsx2_dev/
+/downloads/
+/recordings/
+
+# Research dumps and logs: large and re-creatable (RAM dumps, states, screenshots, bot logs)
+/research/*
+!/research/guide/
+!/research/*.txt
+/research/*.bin
+
+# Builds and binaries
+/mod/build/
+*.exe
+*.dll
+*.lib
+*.exp
+*.obj
+*.o
+*.bin
+*.state
+*.p2s
+*.ps2
+*.iso
+*.lnk
+
+# Python and run-time leftovers
+__pycache__/
+*.pyc
+*.log
+*.out
+/tools/dev.pid
+/companion/companion.log
+
+# The player's own walked maps (written while playing)
+*.walked.json
+
+# Python virtual environments
+.venv/
+venv/

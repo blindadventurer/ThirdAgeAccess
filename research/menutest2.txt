@@ -1,0 +1,49 @@
+801.91 MENU baseline P=003b4364 index=0 array=004b09c8 class=00380558 label=New Game
+801.91 MENU baseline P=003b4470 index=1 array=004bb388 class=003804c8 label=Português
+804.01 MENU P=003b4470 index=0 array=004bb388 class=003804c8 label=English hint=
+804.01 SPEAK! English
+807.14 MENU P=003b4088 index=0 array=004bd1b8 class=00380720 label=Retry hint=
+807.14 SPEAK! Retry
+807.50 MENU P=003b4088 index=1 array=004bd1b8 class=00380720 label=Continue hint=
+807.50 SPEAK! Continue
+834.47 MENU P=003b4364 index=1 array=004b09c8 class=00380558 label=Load Game hint=
+834.47 SPEAK! Load Game
+835.14 MENU P=003b4364 index=2 array=004b09c8 class=00380558 label=More hint=
+835.14 SPEAK! More
+835.92 MENU P=003b4364 index=1 array=004b09c8 class=00380558 label=Load Game hint=
+835.92 SPEAK! Load Game
+836.59 MENU P=003b4364 index=0 array=004b09c8 class=00380558 label=New Game hint=
+836.59 SPEAK! New Game
+853.16 MENU P=003b4364 index=1 array=004b09c8 class=00380558 label=Load Game hint=
+853.16 SPEAK! Load Game
+853.88 MENU P=003b4364 index=2 array=004b09c8 class=00380558 label=More hint=
+853.88 SPEAK! More
+854.76 MENU P=003b4364 index=0 array=004de2e8 class=00380558 label=Evil Mode hint=
+854.76 SPEAK! Evil Mode
+859.13 MENU P=003b4364 index=1 array=004de2e8 class=00380558 label=Options hint=
+859.13 SPEAK! Options
+859.85 MENU P=003b4364 index=2 array=004de2e8 class=00380558 label=Credits hint=
+859.85 SPEAK! Credits
+860.57 MENU P=003b4364 index=1 array=004de2e8 class=00380558 label=Options hint=
+860.57 SPEAK! Options
+862.63 MENU P=003b4364 index=0 array=004de2e8 class=00380558 label=New Game hint=
+862.63 SPEAK! New Game
+866.02 MENU P=003b4364 index=1 array=004de2e8 class=00380558 label=Load Game hint=
+866.02 SPEAK! Load Game
+873.75 MENU P=003b0174 index=0 array=005529e8 class=00380968 label=Berethor hint=
+873.75 SPEAK! Berethor
+873.75 MENU P=003b0464 index=0 array=00552b60 class=00380920 label=Attack hint=Attack a single target.
+873.75 SPEAK  Attack
+873.75 SPEAK  Attack a single target.
+879.33 MENU P=003b0464 index=1 array=00552b60 class=00380920 label=Taunt Foe hint=Exclusively draw an enemy into combat.
+879.33 SPEAK! Taunt Foe
+879.33 SPEAK  Exclusively draw an enemy into combat.
+880.05 MENU P=003b0464 index=2 array=00552b60 class=00380920 label=Skip hint=Skip this turn in the battle queue.
+880.05 SPEAK! Skip
+880.05 SPEAK  Skip this turn in the battle queue.
+880.77 MENU P=003b0464 index=1 array=00552b60 class=00380920 label=Taunt Foe hint=Exclusively draw an enemy into combat.
+880.77 SPEAK! Taunt Foe
+880.77 SPEAK  Exclusively draw an enemy into combat.
+882.68 MENU P=003b0464 index=0 array=00552b60 class=00380920 label=Attack hint=Attack a single target.
+882.68 SPEAK! Attack
+882.68 SPEAK  Attack a single target.

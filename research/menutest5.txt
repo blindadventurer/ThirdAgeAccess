@@ -1,0 +1,57 @@
+412.33 MENU baseline P=003b1da0 iMain.UpdateMainItem index=0 class=00380e98 label=Stats
+412.33 MENU baseline P=003b1e28 iNavm.UpdateMainItem index=0 class=00380e98 label=Menu
+412.33 MENU baseline P=003b1f28 iMain.UpdatePartyItem index=0 class=00380e50 label=Berethor, здоровье 177/177, очки действий 65/65
+412.33 MENU baseline P=003b4088 iPopup.UpdateMenuItem index=1 class=00380720 label=No
+414.38 MENU P=003b1da0 iMain.UpdateMainItem index=1 array=00527150 class=00380e98 label=Equip hint=
+414.38 SPEAK  Equip
+415.10 MENU P=003b1da0 iMain.UpdateMainItem index=2 array=00527150 class=00380e98 label=Use Item hint=
+415.12 SPEAK! Use Item
+415.84 MENU P=003b1da0 iMain.UpdateMainItem index=1 array=00527150 class=00380e98 label=Equip hint=
+415.84 SPEAK! Equip
+416.61 MENU P=003b1da0 iMain.UpdateMainItem index=0 array=00527150 class=00380e98 label=Stats hint=
+416.61 SPEAK! Stats
+419.13 MENU P=003b1da0 iMain.UpdateMainItem index=1 array=00527150 class=00380e98 label=Equip hint=
+419.13 SPEAK! Equip
+419.85 MENU P=003b1da0 iMain.UpdateMainItem index=0 array=00527150 class=00380e98 label=Stats hint=
+419.85 SPEAK! Stats
+422.48 MENU P=003b1e28 iNavm.UpdateMainItem index=1 array=00526ed0 class=00380e98 label=Stats hint=
+422.48 SPEAK! Stats
+427.72 MENU P=003b1e28 iNavm.UpdateMainItem index=0 array=00526ed0 class=00380e98 label=Menu hint=
+427.72 SPEAK! Menu
+447.82 MENU P=003b1da0 iMain.UpdateMainItem index=1 array=00527150 class=00380e98 label=Equip hint=
+447.82 SPEAK! Equip
+448.54 MENU P=003b1da0 iMain.UpdateMainItem index=2 array=00527150 class=00380e98 label=Use Item hint=
+448.54 SPEAK! Use Item
+449.26 MENU P=003b1da0 iMain.UpdateMainItem index=3 array=00527150 class=00380e98 label=Skills hint=
+449.26 SPEAK! Skills
+449.97 MENU P=003b1da0 iMain.UpdateMainItem index=4 array=00527150 class=00380e98 label=Quests hint=
+449.97 SPEAK! Quests
+450.69 MENU P=003b1da0 iMain.UpdateMainItem index=5 array=00527150 class=00380e98 label=Scene hint=
+450.69 SPEAK! Scene
+451.42 MENU P=003b1da0 iMain.UpdateMainItem index=6 array=00527150 class=00380e98 label=Options hint=
+451.42 SPEAK! Options
+452.14 MENU P=003b1e28 iNavm.UpdateMainItem index=7 array=00526ed0 class=00380e98 label=Options hint=
+452.14 SPEAK! Options
+452.19 MENU P=003b29f8 iOptions.UpdateOptionsItem index=0 array=005119c8 class=00380bc8 label=Audio: Stereo hint=Set Audio to Stereo or Mono
+452.19 SPEAK  Audio: Stereo
+452.19 SPEAK  Set Audio to Stereo or Mono
+456.56 MENU P=003b29f8 iOptions.UpdateOptionsItem index=1 array=005119c8 class=00380bc8 label=Subtitles: Off hint=Turn subtitles on or off
+456.56 SPEAK! Subtitles: Off
+456.56 SPEAK  Turn subtitles on or off
+459.14 MENU P=003b29f8 iOptions.UpdateOptionsItem index=1 array=005119c8 class=00380bc8 label=Subtitles: On hint=Turn subtitles on or off
+459.14 SPEAK! Subtitles: On
+459.14 SPEAK  Turn subtitles on or off
+459.85 MENU P=003b29f8 iOptions.UpdateOptionsItem index=2 array=005119c8 class=00380bc8 label=Radar: On hint=Toggles the radar display on or off
+459.85 SPEAK! Radar: On
+459.85 SPEAK  Toggles the radar display on or off
+460.58 MENU P=003b29f8 iOptions.UpdateOptionsItem index=3 array=005119c8 class=00380bc8 label=Rotate View: Normal hint=Change the control rotation of the camera
+460.58 SPEAK! Rotate View: Normal
+460.58 SPEAK  Change the control rotation of the camera
+461.30 MENU P=003b29f8 iOptions.UpdateOptionsItem index=4 array=005119c8 class=00380bc8 label=Pitch View: Normal hint=Change the control pitch of the camera
+461.30 SPEAK! Pitch View: Normal
+461.30 SPEAK  Change the control pitch of the camera
+462.07 MENU P=003b29f8 iOptions.UpdateOptionsItem index=5 array=005119c8 class=00380bc8 label=Difficulty: Medium hint=Change the difficulty of the game.
+462.07 SPEAK! Difficulty: Medium
+462.07 SPEAK  Change the difficulty of the game.
+463.92 MENU P=003b1e28 iNavm.UpdateMainItem index=0 array=00526ed0 class=00380e98 label=Menu hint=
+463.92 SPEAK! Menu

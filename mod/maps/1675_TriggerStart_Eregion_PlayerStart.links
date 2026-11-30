@@ -1,0 +1,7 @@
+IGC02b_Trigger	-79.8	-25.2	-182.3	PIW_Outpost	-76.45	-26.22	-176.92
+Trig_Teleport_11_to_8	19.0	-6.5	-275.6	Trig_Teleport_8_to_11	101.9	12.5	-282.7
+Trig_Teleport_19_to_27	-36.1	-16.0	39.5	Trig_Teleport_27_to_19	-163.6	-28.0	-46.2
+Trig_Teleport_27_to_19	-163.6	-28.0	-46.2	Trig_Teleport_19_to_27	-36.1	-16.0	39.5
+Trig_Teleport_7_to_8	103.1	23.3	-147.3	Trig_Teleport_8_to_7	139.2	22.8	-170.4
+Trig_Teleport_8_to_11	101.9	12.5	-282.7	Trig_Teleport_11_to_8	19.0	-6.5	-275.6
+Trig_Teleport_8_to_7	139.2	22.8	-170.4	Trig_Teleport_7_to_8	103.1	23.3	-147.3

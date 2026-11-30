@@ -1,0 +1,1 @@
+hero 0.00 0.00 0.00, head 00000000, 0 slots, walk 25.7 ms, names 0

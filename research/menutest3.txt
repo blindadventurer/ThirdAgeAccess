@@ -1,0 +1,36 @@
+851.08 MENU baseline P=003b4088 index=1 array=004bd1b8 class=00380720 label=Continue
+851.08 MENU baseline P=003b4364 index=0 array=004b09c8 class=00380558 label=New Game
+851.08 MENU baseline P=003b4470 index=0 array=004bb388 class=003804c8 label=English
+853.14 MENU P=003b4364 index=1 array=004b09c8 class=00380558 label=Load Game hint=
+853.14 SPEAK! Load Game
+853.86 MENU P=003b4364 index=2 array=004b09c8 class=00380558 label=More hint=
+853.86 SPEAK! More
+854.74 MENU P=003b4364 index=0 array=004de2e8 class=00380558 label=Evil Mode hint=
+854.74 SPEAK! Evil Mode
+859.16 MENU P=003b4364 index=1 array=004de2e8 class=00380558 label=Options hint=
+859.16 SPEAK! Options
+859.88 MENU P=003b4364 index=2 array=004de2e8 class=00380558 label=Credits hint=
+859.88 SPEAK! Credits
+860.60 MENU P=003b4364 index=1 array=004de2e8 class=00380558 label=Options hint=
+860.60 SPEAK! Options
+862.61 MENU P=003b4364 index=0 array=004de2e8 class=00380558 label=New Game hint=
+862.61 SPEAK! New Game
+866.00 MENU P=003b4364 index=1 array=004de2e8 class=00380558 label=Load Game hint=
+866.00 SPEAK! Load Game
+873.74 MENU P=003b0174 index=0 array=005529e8 class=00380968 label=Berethor hint=
+873.74 SPEAK! Berethor
+873.74 MENU P=003b0464 index=0 array=00552b60 class=00380920 label=Attack hint=Attack a single target.
+873.74 SPEAK  Attack
+873.74 SPEAK  Attack a single target.
+879.37 MENU P=003b0464 index=1 array=00552b60 class=00380920 label=Taunt Foe hint=Exclusively draw an enemy into combat.
+879.37 SPEAK! Taunt Foe
+879.37 SPEAK  Exclusively draw an enemy into combat.
+880.04 MENU P=003b0464 index=2 array=00552b60 class=00380920 label=Skip hint=Skip this turn in the battle queue.
+880.04 SPEAK! Skip
+880.04 SPEAK  Skip this turn in the battle queue.
+880.76 MENU P=003b0464 index=1 array=00552b60 class=00380920 label=Taunt Foe hint=Exclusively draw an enemy into combat.
+880.76 SPEAK! Taunt Foe
+880.76 SPEAK  Exclusively draw an enemy into combat.
+882.68 MENU P=003b0464 index=0 array=00552b60 class=00380920 label=Attack hint=Attack a single target.
+882.68 SPEAK! Attack
+882.68 SPEAK  Attack a single target.
