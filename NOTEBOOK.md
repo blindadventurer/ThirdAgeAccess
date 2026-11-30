@@ -41,6 +41,9 @@
 Status is one of: to do, in progress, done, blocked (with the reason).
 
 - WHERE WE STOPPED (2026-11-30 23:35): LIVE TESTS from now on (player's decision 2026-11-30, see Decisions).
+  - LOCAL GIT since 2026-11-30 23:40 (player's request), no remote: code, tools, mod\maps, research\guide, this
+    notebook (241 files, 8.7 MB; .gitignore leaves out the emulator copies pcsx2\ and tools\pcsx2_dev\, downloads,
+    research dumps, binaries, logs, .venv, the player's *.walked.json). Commit after each working change.
   - 23:33 installed access.dll build 23:25:17 e88b5624ee (md5 a369a0e7) + door links of Helm's Deep (12), Osgiliath
     (6), Minas Tirith (7) in pcsx2\access\maps (tools\levellinks.py over dev dumps of slots 9-11). MULTI-FLOOR
     PLANNER (player's plan: Helm's Deep scouting, then the planner built on its failures; old file
