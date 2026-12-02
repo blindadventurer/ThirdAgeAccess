@@ -16,7 +16,7 @@ while [ $(date +%s) -lt $end ]; do
     case "$last" in ""|*ауза*|*прервана*) ;; *) break;; esac
     continue
   fi
-  if [ "$m" = "battle" ]; then python -I tools/hdzero.py 40 >/dev/null; else python -I tools/tdev.py "pad CROSS 10" >/dev/null 2>&1; fi
+  if [ "$m" = "battle" ]; then python -I tools/hdzero.py 40 >/dev/null; elif [ "$m" = "menu" ]; then python -I tools/tdev.py "pad TRIANGLE 10" >/dev/null 2>&1; else python -I tools/tdev.py "pad CROSS 10" >/dev/null 2>&1; fi
 done
 tail -n +$((n0+1)) $L | grep "SPEAK\|WALK\|TELE\|BATTLE start" | grep -v "WALK at\|ran .* degrees\|урон\|Цель:\|Ход врага\|MENU\|interrupt=0 result=Not initialized text=[A-Z][a-z]*$" | cut -c1-200 | tail -${3:-20}
 python -I tools/tdev.py mode state | cut -c1-110

@@ -64,7 +64,15 @@ Status is one of: to do, in progress, done, blocked (with the reason).
     the orc commander). Plans from the start: ruins chests and the plaza (87 m) reachable; RoofChest_1/2 (y 7.3) and
     the sewers (y -6 to -10, x -160..-215) "to the loaded edge": HYPOTHESIS story areas entered by the game's own
     moves, not by walking. Pitfall: a dev "tp" right after loading slot 10 left the game frozen in state 6 with
-    message kind 1 (Epic Scene question answered No).
+    message kind 1 (Epic Scene question answered No). The dev bot could not finish the orc commander fight there
+    (kill mode held him at 1 health; the menu stayed dimmed): Osgiliath's walking stays for the player's live run.
+  - Minas Tirith (dev slot 11, 02:10-02:45, tools\hdgo.sh goal x16, fights ended by tools\hdzero.py): Delete led
+    through the courtyard blockers (BlockingTroll, adv_gank), blinky_teleport2alley ("Пришли" + Quest Journal
+    updated), adv_troj_03 ("Пришли" 5 m) and up the levels: hero y 2 -> 13 -> 15 -> 21 -> 34. PROVEN live:
+    "Задание выполнено: Slay the Rampaging Troll" (mt01), "... Defeat an Outer Wall Troll" (mt02), mt03 Save
+    Troops from a Troll. Seen: "WALK blocked" replans near (206-211, 86) where the blockers stand (the fight then
+    starts); "Цель пропала" after a fight when the marker is gone (press Delete again). HYPOTHESIS bot artifact:
+    "Бой." alternated 4 times in 18 s between the Veterans and the Fell Beast Captain while hdzero zeroed health.
   Dev emulator slots: 12 = Gamling's "Deeping Wall" question, 13 = night keep after the Gimli fights. Test helpers:
   tools\hdwalk.sh NAME, hdanswer.sh, hdstep.sh, hdkill.py SECONDS (Cross held 10 frames: 6 did not leave the
   Experience Earned screen), hdfight.sh, hdgo.sh NAME (walk with kill mode, Cross through fights).
@@ -1267,3 +1275,4 @@ One line per in-game test: date, what was tested, result.
 
 - 2026-10-30 21:57 (player approved): pcsx2\memcards\Mcd001.ps2 replaced by the dev copy's card (formatted, slot 1 = save at gamesave01, "Eregion Elven Outpost, 0:11:31"); the blank card kept in research\blank_memcard\Mcd001.ps2. pcsx2\sstates\SLES-52801 (614F4CF4).01.p2s = dev savestate 8 (forest start, free roam after the Nazgul battle and the tips), loaded with F3.
 - The ISO is only read. PCSX2 keeps settings, memory cards and savestates in pcsx2\ inside the project folder. Deleting the project folder removes everything the mod added; the supplied emulator in Desktop\soft\123\other\Playstation 2 was never changed.
+- 2026-12-03 01:18-02:45 (Claude, dev PCSX2, build 01:17:55): Helm's Deep slot 12: guests as allies, ladders, Gamling's question + Yes OK; Osgiliath slot 10: beach fight chain, rooftop/sewers not reachable from the start (story areas), bot stuck in the commander fight; Minas Tirith slot 11: 16 Delete steps through 4 levels, "Задание выполнено" spoken for mt01, mt02.
