@@ -33,5 +33,5 @@ while time.time() < end:
                 ask('w32 0x%x 1' % (a + 0x9c))
     m = ask('mode').strip()
     st = ask('state').split()[3]
-    ask('pad START 6' if st == '1' else 'pad CROSS 6')
+    ask('pad START 6' if st == '1' else 'pad CROSS 10')
     time.sleep(2)

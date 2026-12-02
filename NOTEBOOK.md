@@ -40,27 +40,34 @@
 
 Status is one of: to do, in progress, done, blocked (with the reason).
 
-- WHERE WE STOPPED (2026-12-03 00:45): player's live test of 2026-12-01 read (Test log); Helm's Deep siege checked
-  on the dev emulator up to "Aid Aragorn at the Gate". Verdict: the siege is reachable and playable with the mod; the
-  battle speech needs one batch of fixes first. TO FIX (none done yet, player to choose):
-  - battle reader: guests Legolas / Gimli (actor type 0x0D like enemies, name keys npc_legolas_nm / npc_gimli_nm;
-    no other side field found in the participant entry) listed in "Бой." and their turns said "Ход врага";
-    reinforcements spoken as "плюс N здоровья" (should be "Новый враг: ..."); ladders ("Uruk-hai Ladder", 14000
-    health, NOT in the participant table 0x3a5580, only under the cursor 0x3a5b44) take damage silently; the last
-    fight's dead enemies (and a living guest) re-announced as "Бой. ..." when the next fight starts, between fights
-    and on every Start menu opened in the night keep; Wild Men spoken as the raw key "npc_wilgrntH_sn"; an enemy
-    hitting two party members said "цель Berethor" only;
-  - "Quest Completed / <quest>" banner never spoken (only its exp line, sometimes); the popup's first option (Yes)
-    not spoken when the question opens (Gamling's "Let me lead you to the Deeping Wall"); "Press ||||t" glyph in the
-    Gaining Party Members tip;
-  - Delete in the Helm's Deep hall loops between door markers Blink_Bak1/Bak2 and the container hd02 (the game flags
-    10 markers at once: Bak2, hd02, Arm1, Wal2, The, Ara, Leg, Gat, Nit1, Nit2): prefer markers named for a started
-    quest's character over door blinks; Home / PageDown during a walk stop the walk (the player pressed Home to hear
-    the distance 5 times on one chest walk);
-  - gameMode in the siege: fights run in state 4 and 3 ("other"), the night keep's free walking reads "film".
-  Dev emulator slots added: 12 = Gamling's "Deeping Wall" question (all talks done, Yes starts the siege), 13 = night
-  keep after the Gimli fights ("Aid Aragorn at the Gate" started, hero x ~2740). Test helpers: tools\hdwalk.sh NAME,
-  hdanswer.sh, hdkill.py SECONDS (holds enemies and ladders at 1 health, spares guests by name).
+- WHERE WE STOPPED (2026-12-03 02:10): Helm's Deep siege fixes DONE and installed (build 01:17:55 3d4cdb8506,
+  md5 2ce32151, pcsx2\access and game\access; commit 7d2506a). Player's call (2026-12-03): the remaining battle
+  details are small, story progress matters most; next is checking the other multi-floor maps.
+  - DONE, proven on dev slot 12 (01:18-01:21): guests (type 0x0D with a guest name key: legolas, gimli, aragorn,
+    gandalf, faramir, eowyn, eomer, theoden, treebeard, haldir) count as allies: "Бой. Uruk-hai Berserker 1 ... С вами
+    сражается Legolas", Legolas's turn says his name, not "Ход врага"; ladders met under the cursor are followed
+    ("BATTLE extra", "Uruk-hai Ladder: урон 175, разрушена"); a question with answers is always spoken, even again
+    within 5 minutes, and its cursor's answer with it ("MENU popup again"); Gamling's question + "Yes" spoken.
+  - DONE, built, NOT yet seen live: "Новый враг: ..." for reinforcements (a new actor in the table, or a dead one's
+    place back at full health); "Бой." lists only living enemies; battle summary skips stale dead; "Задание
+    выполнено: <quest>" from the quest state bytes (1 to 4 changes at once; the siege's stage change made 5 and 9
+    changes at once and was taken for a load: HYPOTHESIS the siege's completions stay silent); Wild Men raw key
+    (looksLikeKey takes capitals); "||||t" glyph -> "Triangle"; Delete prefers markers named for a started quest;
+    Home / PageDown no longer stop a walk; gameMode "battle" while battleActive() and the walking flag is not 1.
+  - Open (player: fix in live tests if needed): walker bumping in walls in places; an area attack names only the
+    game's aimed target; gameMode reads "battle" for a talk in state 3 (message kind 1).
+  - MULTI-FLOOR MAPS survey (scratchpad stacked.py over mod\maps\*.coll, 2 m cells with floor triangles >2.5 m
+    apart): Osgiliath 22 %, East Moria 13 %, E02C01 13 %, West Moria 12 %, Eregion 10 %, Helm's Deep 7 %, Minas
+    Tirith 4 %, Pelennor 0 %.
+  - Osgiliath (dev slot 10, warped: no chapter quest started, so Delete says "Цели на карте нет"): the start
+    (-63.7, 0, -17.3) sits between BeachEncounter_Trigger1-3; any walk sets off the beach fight chain (4 waves, then
+    the orc commander). Plans from the start: ruins chests and the plaza (87 m) reachable; RoofChest_1/2 (y 7.3) and
+    the sewers (y -6 to -10, x -160..-215) "to the loaded edge": HYPOTHESIS story areas entered by the game's own
+    moves, not by walking. Pitfall: a dev "tp" right after loading slot 10 left the game frozen in state 6 with
+    message kind 1 (Epic Scene question answered No).
+  Dev emulator slots: 12 = Gamling's "Deeping Wall" question, 13 = night keep after the Gimli fights. Test helpers:
+  tools\hdwalk.sh NAME, hdanswer.sh, hdstep.sh, hdkill.py SECONDS (Cross held 10 frames: 6 did not leave the
+  Experience Earned screen), hdfight.sh, hdgo.sh NAME (walk with kill mode, Cross through fights).
   PCSX2 turbo (player's tip 2026-12-03): Tab = ToggleTurbo, x2 (TurboScalar 2) in both copies; dev.py key tab.
 - 2026-11-30 23:35: LIVE TESTS from now on (player's decision 2026-11-30, see Decisions).
   - LOCAL GIT since 2026-11-30 23:40 (player's request), no remote: code, tools, mod\maps, research\guide, this
@@ -553,19 +560,19 @@ Each decision with its reason, so it is not reopened by accident.
   Eregion from the player start on foot + those links: 131 of 193 places (the Trig_*OutTeleport doors' far ends are
   not in the files: learned in play). Deployed to pcsx2\access 23:22 (build 23:21:21).
 - 00:55: the dev bot's walked maps (Eregion 163 KB, West Moria, East Moria, E02C01, Rohan so far) copied as baked
-  maps (<level>.json, read only) into mod\maps and pcsx2ccess\maps, so the player's walked-trail fallback has
+  maps (<level>.json, read only) into mod\maps and pcsx2\access\maps, so the player's walked-trail fallback has
   the bot's trails; the player's own .walked.json files untouched (old Eregion baked kept as .json.before-bot).
 - Walked-trail fallback (00:40): after 6 blocked replans the walker follows the walked map's trail (navmapRoute)
   toward the plan's end when it gets closer. PROVEN 00:42: in Rohan's Warg cave (steep rock walls pass the
   planner's slope rule: 22 replans before) "walked trail: 21 points", 7 s later the camera link carried the hero
-  west to (-257, 235). Build 00:40:41 in pcsx2ccess and the dev copy.
+  west to (-257, 235). Build 00:40:41 in pcsx2\access and the dev copy.
 - Links whose far end is past the planning window (Rohan's village camera link -> PIW_South 400 m west) were
   ignored, so the walker paced at the village toward the Stockade (00:30); collPlan now routes into such a link when
   its far end is 20+ m nearer the goal than any loaded edge ("to the loaded edge, 30 m, then 295 m left" from
-  (134, 71) to Trigger_Liberate_Quest1). Build 00:34:23 in pcsx2ccess and the dev copy.
+  (134, 71) to Trigger_Liberate_Quest1). Build 00:34:23 in pcsx2\access and the dev copy.
 - Scanner "Сюжет" order (00:18): steps whose trigger name shares a 4+ letter word with a started quest's name
   (quest table + gameText("qst_<code>_nm")) come first, spoken "Сюжет, по заданию <quest name>: <step>"; the bot
-  (goalwalk quest_words) ranks story triggers the same way. Deployed to pcsx2ccess (build 00:18:31).
+  (goalwalk quest_words) ranks story triggers the same way. Deployed to pcsx2\access (build 00:18:31).
 - Scanner "Сюжет" (player 2026-11-30): category after "Задания": the level's one-shot triggers not fired yet
   (flags bit 0 and bit 2 clear), cameras / films / sound / fog / zones / teleports / debug left out, spoken as
   "Сюжет: <name without Trigger_, underscores as spaces>" (Rohan: "Сюжет: Sacked", "Bridge2", 20 of them).
