@@ -33,7 +33,7 @@ gdi32 = ctypes.windll.gdi32
 # PCSX2 default Pad1 keyboard bindings (pcsx2\inis\PCSX2.ini [Pad1]).
 VK = {"up": 0x26, "down": 0x28, "left": 0x25, "right": 0x27, "cross": ord("K"), "circle": ord("L"),
       "square": ord("J"), "triangle": ord("I"), "start": 0x0D, "select": 0x08, "l1": ord("Q"), "r1": ord("E"),
-      "l2": ord("1"), "r2": ord("3"), "f8": 0x77,
+      "l2": ord("1"), "r2": ord("3"), "f8": 0x77, "tab": 0x09,
       "lup": ord("W"), "ldown": ord("S"), "lleft": ord("A"), "lright": ord("D")}
 
 

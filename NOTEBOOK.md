@@ -40,7 +40,29 @@
 
 Status is one of: to do, in progress, done, blocked (with the reason).
 
-- WHERE WE STOPPED (2026-11-30 23:35): LIVE TESTS from now on (player's decision 2026-11-30, see Decisions).
+- WHERE WE STOPPED (2026-12-03 00:45): player's live test of 2026-12-01 read (Test log); Helm's Deep siege checked
+  on the dev emulator up to "Aid Aragorn at the Gate". Verdict: the siege is reachable and playable with the mod; the
+  battle speech needs one batch of fixes first. TO FIX (none done yet, player to choose):
+  - battle reader: guests Legolas / Gimli (actor type 0x0D like enemies, name keys npc_legolas_nm / npc_gimli_nm;
+    no other side field found in the participant entry) listed in "Бой." and their turns said "Ход врага";
+    reinforcements spoken as "плюс N здоровья" (should be "Новый враг: ..."); ladders ("Uruk-hai Ladder", 14000
+    health, NOT in the participant table 0x3a5580, only under the cursor 0x3a5b44) take damage silently; the last
+    fight's dead enemies (and a living guest) re-announced as "Бой. ..." when the next fight starts, between fights
+    and on every Start menu opened in the night keep; Wild Men spoken as the raw key "npc_wilgrntH_sn"; an enemy
+    hitting two party members said "цель Berethor" only;
+  - "Quest Completed / <quest>" banner never spoken (only its exp line, sometimes); the popup's first option (Yes)
+    not spoken when the question opens (Gamling's "Let me lead you to the Deeping Wall"); "Press ||||t" glyph in the
+    Gaining Party Members tip;
+  - Delete in the Helm's Deep hall loops between door markers Blink_Bak1/Bak2 and the container hd02 (the game flags
+    10 markers at once: Bak2, hd02, Arm1, Wal2, The, Ara, Leg, Gat, Nit1, Nit2): prefer markers named for a started
+    quest's character over door blinks; Home / PageDown during a walk stop the walk (the player pressed Home to hear
+    the distance 5 times on one chest walk);
+  - gameMode in the siege: fights run in state 4 and 3 ("other"), the night keep's free walking reads "film".
+  Dev emulator slots added: 12 = Gamling's "Deeping Wall" question (all talks done, Yes starts the siege), 13 = night
+  keep after the Gimli fights ("Aid Aragorn at the Gate" started, hero x ~2740). Test helpers: tools\hdwalk.sh NAME,
+  hdanswer.sh, hdkill.py SECONDS (holds enemies and ladders at 1 health, spares guests by name).
+  PCSX2 turbo (player's tip 2026-12-03): Tab = ToggleTurbo, x2 (TurboScalar 2) in both copies; dev.py key tab.
+- 2026-11-30 23:35: LIVE TESTS from now on (player's decision 2026-11-30, see Decisions).
   - LOCAL GIT since 2026-11-30 23:40 (player's request), no remote: code, tools, mod\maps, research\guide, this
     notebook (241 files, 8.7 MB; .gitignore leaves out the emulator copies pcsx2\ and tools\pcsx2_dev\, downloads,
     research dumps, binaries, logs, .venv, the player's *.walked.json). Commit after each working change.
@@ -1167,6 +1189,17 @@ One line per in-game test: date, what was tested, result.
   PCSX2 read our XInput pad; closed by Claude after 30 s.
 - 2026-11-30 21:11-21:34 (Claude, dev PCSX2): teleport by the body path in Moria (slot 3) and Rohan (slot 2);
   Rohan bridge walktrig Trigger_Bridge2 without a throw, bridge fight won; forest regwalk "Пришли" 191 s.
+- 2026-12-01 02:44-03:35 (player, emulator shortcut, build 23:25:17): Eregion Elven Outpost -> Caradhras Bridge
+  (Defend the Elf Caravan, all 3 Wild Men warbands, Rescue at Caradhras Pass with the warg), about 25 fights won,
+  Start menu, Stats, Equip, Skills, 3 saves; no crash, no bug mark. Walks reached chests and goals but some walks
+  bumped every 1-2 s (outpost door (-77, -182.5), slope (8, -140)) and the player restarted them by hand. Issues
+  listed in WHERE WE STOPPED.
+- 2026-12-02 23:38 - 12-03 00:43 (Claude, dev emulator, silent, slot 9 Helm's Deep Stables, god, then hdkill):
+  Gamling (walktrig 11 s, text talk spoken), Gimli (Delete 22 s), Legolas (walktrig 3 min, one retry), Aragorn,
+  Theoden, Return to Gamling: all walked; Gimli / Legolas / Aragorn talks are voiced films. Yes -> film -> 3 fights
+  with Legolas (Berserkers, Ladder fighters, ladders) and the Gimli fight (Archers, Sappers, Shadow Chieftain,
+  Greater Captain, Veterans) chained with no walking; then free walking in the night keep, Delete reached
+  Blink_Nit1 / Nit2. Not reached: the gate fights and the retreat.
 - 2026-11-30 02:57 (Claude, port test copy, hidden, headless, silent): emoria_start.state, 120 frames,
   TTA_2D_TRACE=2 and --dump-ram: the minimap's road strips drawn by 0x2ca3ec / 0x2ca698 (rgba 8e946c), the HUD record
   read (zoom 120). Led to the 1/32 shape unit; 23 of 45 minimaps now fit the trails.
