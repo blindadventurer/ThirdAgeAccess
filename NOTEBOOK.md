@@ -1218,6 +1218,7 @@ One line per in-game test: date, what was tested, result.
 - 2026-11-30 02:57 (Claude, port test copy, hidden, headless, silent): emoria_start.state, 120 frames,
   TTA_2D_TRACE=2 and --dump-ram: the minimap's road strips drawn by 0x2ca3ec / 0x2ca698 (rgba 8e946c), the HUD record
   read (zoom 120). Led to the 1/32 shape unit; 23 of 45 minimaps now fit the trails.
+- 2026-12-03 01:18-02:45 (Claude, dev PCSX2, build 01:17:55): Helm's Deep slot 12: guests as allies, ladders, Gamling's question + Yes OK; Osgiliath slot 10: beach fight chain, rooftop/sewers not reachable from the start (story areas), bot stuck in the commander fight; Minas Tirith slot 11: 16 Delete steps through 4 levels, "Задание выполнено" spoken for mt01, mt02.
 
 ## Research tools (Claude only)
 
@@ -1275,4 +1276,3 @@ One line per in-game test: date, what was tested, result.
 
 - 2026-10-30 21:57 (player approved): pcsx2\memcards\Mcd001.ps2 replaced by the dev copy's card (formatted, slot 1 = save at gamesave01, "Eregion Elven Outpost, 0:11:31"); the blank card kept in research\blank_memcard\Mcd001.ps2. pcsx2\sstates\SLES-52801 (614F4CF4).01.p2s = dev savestate 8 (forest start, free roam after the Nazgul battle and the tips), loaded with F3.
 - The ISO is only read. PCSX2 keeps settings, memory cards and savestates in pcsx2\ inside the project folder. Deleting the project folder removes everything the mod added; the supplied emulator in Desktop\soft\123\other\Playstation 2 was never changed.
-- 2026-12-03 01:18-02:45 (Claude, dev PCSX2, build 01:17:55): Helm's Deep slot 12: guests as allies, ladders, Gamling's question + Yes OK; Osgiliath slot 10: beach fight chain, rooftop/sewers not reachable from the start (story areas), bot stuck in the commander fight; Minas Tirith slot 11: 16 Delete steps through 4 levels, "Задание выполнено" spoken for mt01, mt02.
