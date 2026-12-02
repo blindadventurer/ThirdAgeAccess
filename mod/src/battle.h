@@ -7,4 +7,5 @@ namespace acc
     void battleReset();
     void battleFrame();          // game thread, every frame
     std::string battleSummary(); // every participant with health, "" outside a battle
+    bool battleActive();         // a living enemy in the battle table and the hero not walking
 }

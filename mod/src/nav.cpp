@@ -8,6 +8,7 @@
 // position*, 1), which copies the position to actor+0x40 and +0x50 and rebuilds the actor's matrix.
 // Directions: heading = atan2(x, z) in degrees; screen right is forward turned by -90 degrees.
 #include "nav.h"
+#include "battle.h"
 #include "game.h"
 #include "navmap.h"
 #include "collnav.h"
@@ -103,12 +104,14 @@ namespace acc
         std::map<std::string, std::string> textCache;
         bool looksLikeKey(const std::string &s)
         {
+            // keys have capitals too ("npc_wilgrntH_sn" followed "npc_wilgrntH_nm" in the NPC record itself and was
+            // spoken for the Wild Man Sword Rabble, player's test 2026-12-01): a key is one word with an underscore
             if (s.empty())
                 return true;
             for (unsigned char c : s)
-                if (!(std::islower(c) || std::isdigit(c) || c == '_'))
+                if (!(std::isalnum(c) || c == '_'))
                     return false;
-            return true;
+            return s.find('_') != std::string::npos;
         }
         std::string gameText(const std::string &key)
         {
@@ -1799,6 +1802,9 @@ namespace acc
         // there replayed the Scenes' movies again and again (Pelennor 13:40, likely the Minas Tirith "hangs" too).
         if (r32(0x3b29a0 + 0x24) != 0 && r32(kWalkingFlag) != 1)
             return "menu";
+        // the siege of Helm's Deep fights in states 4 and 3 with the walking flag 0 (read "other", dev 2026-12-02)
+        if (battleActive() && r32(kWalkingFlag) != 1)
+            return "battle";
         if (state == 3)
             return r32(kWalkingFlag) == 1 && r32(kMessageKind) == 0 ? "explore" : "battle";
         // 5 is films and prompts, but also free walking inside the Elf Outpost (test copy 2026-11-28: state 5, walking
@@ -1830,6 +1836,51 @@ namespace acc
         return "explore";
     }
 
+    namespace
+    {
+        // "Quest Completed / <quest>" banner: drawn, never in a message box, so it stayed silent (only its exp line
+        // came through, player's test 2026-12-01; Speak with Gimli and Return to Gamling not at all, dev 2026-12-02).
+        // Read from the journal's own state bytes instead: a quest going from started to completed is spoken.
+        // A load or a new chapter changes many states at once: then nothing is said.
+        std::map<std::string, int> questSeen;
+        uint32_t questTab = 0;
+        void questWatch()
+        {
+            const uint32_t tab = r32(0x3d48c8);
+            const std::vector<QuestInfo> all = questTable();
+            if (tab != questTab || all.empty())
+            {
+                questTab = tab;
+                questSeen.clear();
+                for (const QuestInfo &q : all)
+                    questSeen[q.nameKey] = q.state;
+                return;
+            }
+            std::vector<const QuestInfo *> done;
+            int changes = 0;
+            for (const QuestInfo &q : all)
+            {
+                const auto it = questSeen.find(q.nameKey);
+                if (it == questSeen.end() || it->second == q.state)
+                    continue;
+                ++changes;
+                if (it->second == 1 && q.state == 2)
+                    done.push_back(&q);
+            }
+            if (changes > 0 && changes <= 4)
+                for (const QuestInfo *q : done)
+                    if (const std::string t = gameText(q->nameKey); !t.empty())
+                    {
+                        log("QUEST completed %s %s", q->code.c_str(), t.c_str());
+                        speak("Задание выполнено: " + t, false);
+                    }
+            if (changes > 4)
+                log("QUEST %d states changed at once (a load): not spoken", changes);
+            for (const QuestInfo &q : all)
+                questSeen[q.nameKey] = q.state;
+        }
+    }
+
     void navReset()
     {
         entries.clear();
@@ -1838,6 +1889,7 @@ namespace acc
         namesTable = 0;
         names.clear();
         textCache.clear();
+        questTab = 0;
         navmapLevel("");
         walk = {};
         settle = {};
@@ -1880,19 +1932,25 @@ namespace acc
                                       : "Цели на карте нет. Начатые задания: " + started, true);
                 return;
             }
-            // the first goal not reached in the last 3 minutes; all of them reached lately: the nearest again
+            // the first goal not reached in the last 3 minutes; all of them reached lately: the nearest again.
+            // A goal named for a started quest ("Метка задания: Speak with Legolas") before a plain one: Helm's Deep
+            // flags its doors too (Blink_Bak1/2, Arm1, Wal2 with The, Ara, Leg at once) and Delete went from door to
+            // door by the hall for ever (dev 2026-12-02).
             const Entry *pick = &entries.front();
-            for (const Entry &e : entries)
-            {
-                if (!e.objective)
-                    break;
-                const auto r = reachedGoals.find(e.id);
-                if (r == reachedGoals.end() || gameFrame() - r->second > 3u * 60u * 60u)
+            for (int pass = 0; pass < 2 && pick == &entries.front(); ++pass)
+                for (const Entry &e : entries)
                 {
-                    pick = &e;
-                    break;
+                    if (!e.objective)
+                        break;
+                    if (pass == 0 && e.kind.find("Метка задания:") == std::string::npos)
+                        continue;
+                    const auto r = reachedGoals.find(e.id);
+                    if (r == reachedGoals.end() || gameFrame() - r->second > 3u * 60u * 60u)
+                    {
+                        pick = &e;
+                        break;
+                    }
                 }
-            }
             if (pick != &entries.front())
                 log("GOAL skipping goals reached lately, to %s", pick->name.c_str());
             selected = pick->id;
@@ -1900,7 +1958,9 @@ namespace acc
             walkStartTo(pick);
             return;
         }
-        if (walk.on && key != "walk")
+        // Home / PageDown / PageUp and the categories only speak: the walk goes on (the player pressed Home five times
+        // on one walk to hear the distance and stopped it each time, 2026-12-01)
+        if (walk.on && (key == "tele" || key == "back"))
             walkEnd("Ходьба остановлена");
         if (key == "walk")
         {
@@ -1946,6 +2006,8 @@ namespace acc
     void navFrame()
     {
         static uint32_t tick = 0;
+        if (tick % 30 == 0)
+            questWatch();
         if (++tick % 60 == 0 && heroActor())
             loadNames(); // the level's names, its map of walked places with them
         if (gameMode() == "explore" && heroActor())

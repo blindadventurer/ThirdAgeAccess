@@ -183,6 +183,7 @@ namespace acc
         uint32_t polls = 0;
         bool baseline = true; // the first poll after a (re)load: what is on screen is logged, not spoken
 
+        bool messageQuestion = false; // the message just read is a question with answers
         std::string clip(uint32_t p) { return inl(r32(p + 4), 32); }
         std::string name(uint32_t p) { return clip(p) + "." + inl(r32(p + 8), 32); }
 
@@ -241,6 +242,13 @@ namespace acc
                 if (c == '_')
                     c = ' ';
             size_t at;
+            // a button icon in the tips: "Press ||||t to review details about your party members" (Triangle opens
+            // the Start menu, dev 2026-12-03); another icon letter is not known yet: said as "button"
+            while ((at = t.find("||||")) != std::string::npos)
+            {
+                const char b = at + 4 < t.size() ? t[at + 4] : 0;
+                t.replace(at, b ? 5 : 4, b == 't' ? "Triangle" : "button");
+            }
             while ((at = t.find("\\n")) != std::string::npos)
                 t.replace(at, 2, " ");
             while ((at = t.find("  ")) != std::string::npos)
@@ -254,6 +262,7 @@ namespace acc
             const uint32_t kind = r32(kMessageKind);
             uint32_t box = 0;
             std::string text;
+            messageQuestion = false;
             if (kind == 3)
             {
                 box = kDrawText;
@@ -272,6 +281,9 @@ namespace acc
                     for (uint32_t o = 0; o + 8 < 0x200; o += 4)
                         if (r32(box + o) == mark[0] && r32(box + o + 4) == mark[1])
                         {
+                            // the question mark: a box with answers (Epic Scene, Gamling's "Deeping Wall", save
+                            // questions; dev 2026-12-03: plain talks and notices carry 0x38D960 / 0x38D9A8)
+                            messageQuestion = &mark == &kMarks[0];
                             text = inl(box + o + 8, 0x180);
                             goto found;
                         }
@@ -290,7 +302,9 @@ namespace acc
             static std::map<std::string, uint64_t> recent;
             const uint64_t now = GetTickCount64();
             const auto seen = recent.find(text);
-            if (seen != recent.end() && now - seen->second < 300000)
+            // ...but a question asked again is the player talking again (Gamling's "Deeping Wall" after "No" was
+            // silent, dev 2026-12-03): a question always speaks.
+            if (seen != recent.end() && now - seen->second < 300000 && !messageQuestion)
             {
                 log("MESSAGE again (kind %u box %08x, not spoken) %s", kind, box, text.c_str());
                 lastMessage = text;
@@ -405,6 +419,22 @@ namespace acc
         {
             log("MESSAGE %s", msg.c_str());
             say(1, msg, true);
+            // A question's answers come from the pop-up menu, which keeps its last entry between questions: Gamling's
+            // "Let me lead you to the Deeping Wall" opened on "Yes" as the question before had left it, and "Yes" was
+            // not spoken (dev 2026-12-03). With a new message, the cursor's answer is said again.
+            for (const auto &[p, seen] : last)
+            {
+                if (!messageQuestion || clip(p) != "iPopup" || seen.label.empty())
+                    continue;
+                bool inChanged = false;
+                for (const auto &c : changed)
+                    inChanged = inChanged || c.p == p;
+                if (!inChanged)
+                {
+                    log("MENU popup again P=%08x label=%s", p, seen.label.c_str());
+                    speak(seen.label, false);
+                }
+            }
         }
         // Several at once: the first interrupts, the others queue. Three or more is the Start menu being built: only
         // the tab and its screen's menus speak.
