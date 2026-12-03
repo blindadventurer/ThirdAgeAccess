@@ -420,8 +420,8 @@ static std::wstring ChooseBios(const std::wstring& root) {
     }
     if (g_auto) { Log(L"no BIOS found (auto mode)"); return L""; }
     Tell((found.empty() ? T(L"BIOS приставки PlayStation 2 не найден автоматически.\n\n", L"No PlayStation 2 BIOS was found automatically.\n\n") : L"") +
-         T(L"Эмулятору нужен BIOS: файл размером 4 мегабайта из папки bios вашего PCSX2. Сейчас откроется окно выбора папки: выберите папку, в которой лежит BIOS.",
-           L"The emulator needs a BIOS: a 4 MB file from the bios folder of your PCSX2. A folder window opens now: choose the folder that holds the BIOS."));
+         T(L"Эмулятору нужен ваш BIOS: в установщике его нет, он принадлежит Sony. Это файл размером 4 мегабайта, часто с «scph» в имени, обычно в папке bios вашего PCSX2 (у установленного PCSX2 это Документы\\PCSX2\\bios). Подробнее в файле README, раздел «Где найти BIOS».\n\nСейчас откроется окно выбора папки: выберите папку с BIOS или саму папку вашего PCSX2.",
+           L"The emulator needs your BIOS: it is not in this setup, it belongs to Sony. It is a 4 MB file, often with \"scph\" in its name, usually in the bios folder of your PCSX2 (Documents\\PCSX2\\bios for an installed PCSX2). See README, \"Где найти BIOS\".\n\nA folder window opens now: choose the BIOS folder or your PCSX2 folder itself."));
     for (;;) {
         std::wstring pick;
         if (!PickFolder(T(L"Папка с BIOS PlayStation 2", L"Folder with the PlayStation 2 BIOS"), pick)) return L"";

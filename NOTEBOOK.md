@@ -87,7 +87,9 @@ oot from downloads\pcsx2-v2.8.2-windows-x64-Qt.7z without updater.exe and with o
   hotkey + our xinput1_3.dll, host\pcsx2_host.exe, access\ (no dev.on), mod\maps without walked trails,
   README.txt, LICENSE (MIT, as the Dragon Age projects), licences\), compiles with VS Build Tools 18 (vcvars32),
   packs release\ThirdAgeAccess-<X>.zip). 0.1.0: setup 92.8 MB, zip 35.8 MB. Never shipped: BIOS (Sony),
-  disc image, memory cards, savestates.
+  disc image, memory cards, savestates. README section "ГДЕ НАЙТИ BIOS" (player's request 2026-12-03: users find
+  their BIOS themselves): file look, usual folders, any region works (player plays on PAL SCPH-70004), the
+  picker takes the PCSX2 folder too, own console dump as the lawful way; the no-BIOS message box says the same.
   - setup.exe: install folder (default C:\Games\ThirdAgeAccess, else a folder picker), VC++ 2015-2022 x64 check
     (PCSX2 needs MSVCP140), the player's BIOS (Documents\PCSX2ios, the installed PCSX2's folder, usual
     portable folders, else a picker; 4 MB images, USA first by ROMVER region letter 'A'; every small file of
