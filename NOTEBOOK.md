@@ -77,6 +77,31 @@ Status is one of: to do, in progress, done, blocked (with the reason).
   tools\hdwalk.sh NAME, hdanswer.sh, hdstep.sh, hdkill.py SECONDS (Cross held 10 frames: 6 did not leave the
   Experience Earned screen), hdfight.sh, hdgo.sh NAME (walk with kill mode, Cross through fights).
   PCSX2 turbo (player's tip 2026-12-03): Tab = ToggleTurbo, x2 (TurboScalar 2) in both copies; dev.py key tab.
+- INSTALLER (2026-12-03 03:20, player's request: people with their own PCSX2 + BIOS + US image play the whole
+  game; player's choices: a separate PCSX2 copy, installer now, the same kind as the Dragon Age projects):
+  installer\setup.cpp (from DragonAgeOriginsAccess\installer\setup.cpp: one exe, every file a resource, only
+  message boxes and the standard folder / file pickers), installer\make_release.ps1 -Version X (builds the mod,
+  stages release\stage
+oot from downloads\pcsx2-v2.8.2-windows-x64-Qt.7z without updater.exe and with only
+  ru/en translations + portable.txt + pcsx2\inis\PCSX2.ini without window places, BIOS name and the Insert
+  hotkey + our xinput1_3.dll, host\pcsx2_host.exe, access\ (no dev.on), mod\maps without walked trails,
+  README.txt, LICENSE (MIT, as the Dragon Age projects), licences\), compiles with VS Build Tools 18 (vcvars32),
+  packs release\ThirdAgeAccess-<X>.zip). 0.1.0: setup 92.8 MB, zip 35.8 MB. Never shipped: BIOS (Sony),
+  disc image, memory cards, savestates.
+  - setup.exe: install folder (default C:\Games\ThirdAgeAccess, else a folder picker), VC++ 2015-2022 x64 check
+    (PCSX2 needs MSVCP140), the player's BIOS (Documents\PCSX2ios, the installed PCSX2's folder, usual
+    portable folders, else a picker; 4 MB images, USA first by ROMVER region letter 'A'; every small file of
+    that folder copied), the disc image (picker; ISO 9660 SYSTEM.CNF must boot SLUS_210.27; chd / cso can only be
+    taken on trust), shortcut "Третья эпоха (доступность)" in the folder and on the desktop (host --launch ...
+    -batch -fastboot -- ISO), HKCU\Software\ThirdAgeAccess + an Uninstall entry, a copy of itself as
+    ThirdAgeAccess-setup.exe. Run again: update (memory cards, savestates and *.walked.json kept) or remove
+    (asks whether to delete the saves). No administrator rights. Test switches /auto /nodesktop /uninstall
+    /root: /bios: /iso: (run them from PowerShell: Git Bash turns "/auto" into a path and real windows open).
+  - PROVEN 2026-12-03 03:13-03:17 (Claude, scratch folder, /auto /nodesktop): install (230 files, scph39001.bin
+    chosen over the PAL one, image checked SLUS_210.27), one start from the made shortcut (THIRDAGE_ACCESS_SILENT):
+    "EEmem at ...", "access.dll loaded", start lines, the game's memory card check and "unformatted" message
+    spoken (PCSX2 made new Mcd001/Mcd002); update (memory cards and a walked trail kept); removal (saves kept).
+    NOT tested: the dialogs with NVDA, the pickers, the desktop shortcut and registry entries, another computer.
 - 2026-11-30 23:35: LIVE TESTS from now on (player's decision 2026-11-30, see Decisions).
   - LOCAL GIT since 2026-11-30 23:40 (player's request), no remote: code, tools, mod\maps, research\guide, this
     notebook (241 files, 8.7 MB; .gitignore leaves out the emulator copies pcsx2\ and tools\pcsx2_dev\, downloads,

@@ -41,3 +41,7 @@ __pycache__/
 # Python virtual environments
 .venv/
 venv/
+
+# installer builds
+release/
+build/
