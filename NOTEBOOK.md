@@ -77,6 +77,19 @@ Status is one of: to do, in progress, done, blocked (with the reason).
   tools\hdwalk.sh NAME, hdanswer.sh, hdstep.sh, hdkill.py SECONDS (Cross held 10 frames: 6 did not leave the
   Experience Earned screen), hdfight.sh, hdgo.sh NAME (walk with kill mode, Cross through fights).
   PCSX2 turbo (player's tip 2026-12-03): Tab = ToggleTurbo, x2 (TurboScalar 2) in both copies; dev.py key tab.
+- GITHUB (2026-12-03 03:40, player's choices: public repository + release, history signed with the GitHub address,
+  notebook and CLAUDE.md published as in the Dragon Age projects): https://github.com/blindadventurer/ThirdAgeAccess
+  (branch main; local master renamed), release v0.1.0 (pre-release) with ThirdAgeAccess-0.1.0.zip and
+  ThirdAgeAccess-Setup-0.1.0.exe. Before the push: every commit re-signed blindadventurer
+  <301905384+blindadventurer@users.noreply.github.com> (git filter-branch; tree checked identical; local git config
+  set to it), research\guide (IGN walkthrough text, third-party copyright) removed from all history and ignored
+  (kept locally only). README.md = the GitHub page (Russian, then English).
+  - Shipped trails: toolsakemaps.py merges mod\maps\<level>.json with the player's and the dev copy's
+    *.walked.json the way navmap.cpp load() does (nodes within 0.3 m are one, edges joined, edges > 4 m dropped):
+    8 levels now (Helm's Deep, Minas Tirith, Osgiliath new; Eregion 4289 nodes with the player's walks). Proven:
+    the dev game loaded the merged Minas Tirith map "388 nodes (baked, walked)". Run it before each release.
+  - Next releases: make_release.ps1 -Version X (and MOD_VERSION in installer\setup.cpp), then
+    gh release create vX release\ThirdAgeAccess-X.zip release\ThirdAgeAccess-Setup-X.exe.
 - INSTALLER (2026-12-03 03:20, player's request: people with their own PCSX2 + BIOS + US image play the whole
   game; player's choices: a separate PCSX2 copy, installer now, the same kind as the Dragon Age projects):
   installer\setup.cpp (from DragonAgeOriginsAccess\installer\setup.cpp: one exe, every file a resource, only
