@@ -118,8 +118,8 @@ oot from downloads\pcsx2-v2.8.2-windows-x64-Qt.7z without updater.exe and with o
     spoken (PCSX2 made new Mcd001/Mcd002); update (memory cards and a walked trail kept); removal (saves kept).
     NOT tested: the dialogs with NVDA, the pickers, the desktop shortcut and registry entries, another computer.
 - 2026-11-30 23:35: LIVE TESTS from now on (player's decision 2026-11-30, see Decisions).
-  - LOCAL GIT since 2026-11-30 23:40 (player's request), no remote: code, tools, mod\maps, research\guide, this
-    notebook (241 files, 8.7 MB; .gitignore leaves out the emulator copies pcsx2\ and tools\pcsx2_dev\, downloads,
+  - GIT since 2026-11-30 23:40 (player's request); remote GitHub origin since 2026-12-03 (see GITHUB above): code,
+    tools, mod\maps, this notebook (research\guide stays local only) (241 files, 8.7 MB; .gitignore leaves out the emulator copies pcsx2\ and tools\pcsx2_dev\, downloads,
     research dumps, binaries, logs, .venv, the player's *.walked.json). Commit after each working change.
   - 23:33 installed access.dll build 23:25:17 e88b5624ee (md5 a369a0e7) + door links of Helm's Deep (12), Osgiliath
     (6), Minas Tirith (7) in pcsx2\access\maps (tools\levellinks.py over dev dumps of slots 9-11). MULTI-FLOOR
