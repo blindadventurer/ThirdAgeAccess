@@ -45,3 +45,6 @@ venv/
 # installer builds
 release/
 build/
+
+# third-party walkthrough text (IGN), read-only research, never published
+research/guide/
