@@ -514,7 +514,11 @@ Accessibility search, all on 2026-10-30, result: no blind-accessibility mod exis
 - Nexus Mods: not searched (no PS2 game domain for this title).
 
 Sibling PS2 accessibility mod (methods only, no code copied):
-- EdgarLozano185519/DBZ-BT2-Accessibility-Mod https://github.com/EdgarLozano185519/DBZ-BT2-Accessibility-Mod : Dragon Ball Z Budokai Tenkaichi 2 (PS2, SLUS-21441) on PCSX2 2.9.32. No licence (GitHub reports none): read for methods, never copy. Created 2026-09-08, last push 2026-09-11, 4 releases (v2026.09.08-r1 .. v2026.09.10-r1). Python companion reading game memory over PINE (pine_client.py, pcsx2.py turns PINE on in PCSX2.ini after a backup), NVDA via nvdaControllerClient with SAPI fallback, menus read from the game's drawn text, cutscene dialogue spoken, map navigation with stereo tones and teleport, F12 = read the screen's text. Its docs/memory-map.md (146 KB) and project_status.md show the method on a PS2 game.
+- EdgarLozano185519/DBZ-BT2-Accessibility-Mod https://github.com/EdgarLozano185519/DBZ-BT2-Accessibility-Mod : Dragon Ball Z Budokai Tenkaichi 2 (PS2, SLUS-21441) on PCSX2 2.9.32.
+  No licence (GitHub reports none): read for methods, never copy.
+  Created 2026-09-08, last push 2026-09-11, 4 releases (v2026.09.08-r1 .. v2026.09.10-r1).
+  Python companion reading game memory over PINE (pine_client.py, pcsx2.py turns PINE on in PCSX2.ini after a backup), NVDA via nvdaControllerClient with SAPI fallback, menus read from the game's drawn text, cutscene dialogue spoken, map navigation with stereo tones and teleport, F12 = read the screen's text.
+  Its docs/memory-map.md (146 KB) and project_status.md show the method on a PS2 game.
 
 Game data and RAM leads (checked 2026-10-30):
 - RetroAchievements set "The Lord of the Rings: The Third Age" (PS2), 67 achievements, by SnowPin, 2023-06-08 (e.g. https://retroachievements.org/achievement/325859): its code notes name RAM addresses (quests, scenes, party). Reading them needs an RA account or API key; which disc hash (US or PAL) they target: UNKNOWN.
@@ -529,9 +533,19 @@ Each decision with its reason, so it is not reopened by accident.
 
 - 2026-10-30: goal is blind play with NVDA; player's level (non-coder), language (Russian) and screen reader (NVDA) taken from the player's earlier projects (ForceUnleashedPspAccess, ReturnOfTheKingGbaAccess). Project folder in Documents (player's choice).
 - 2026-10-30, player's choice: start recon right away ("начинай исследование").
-- 2026-10-30, player approved: the emulator they supplied is NOT used. It is PCSX2 1.6.0 (pcsx2.exe PE timestamp 2020-05-06 18:11:42, i386 32-bit, old plugin system: GSdx32, LilyPad, SPU2-X, wxWidgets UI). It has no PINE IPC, no exported EEmem, no savestate control from outside. Replaced by PCSX2 v2.8.2 (64-bit, Qt UI, PINE, EEmem export) in the project folder. The old copy in Desktop\soft\123\other\Playstation 2 is left untouched.
-- 2026-10-30, recon verdict: HARD but doable. Reasons: offline game with no protection; PCSX2 2.8.2's PINE (memory read and write, savestates, game ID) and exported EEmem give an outside program full memory access; a PS2 sibling mod (DBZ BT2) proves the route; turn-based battles need no reflexes and the UI elements have names. Costs: stripped MIPS code, no RAM map for SLES-52801, no remote breakpoints in PCSX2 (unlike PPSSPP's debugger), game data packed in unknown "LRTC" containers, free 3D exploration needs a scanner and autowalk.
-- 2026-10-30, planned route: PCSX2 2.8.2 portable in pcsx2\ with PINE on (slot 28011); a Python 3.12 companion (prismatoid for NVDA, as in the PSP and GBA projects) that is also the launcher: it starts PCSX2 with the ISO, checks the game ID SLES-52801 over PINE, reads RAM (PINE for small reads, ReadProcessMemory at EEmem for big scans), and presses buttons by sending keys to the PCSX2 window. Text capture first by polling RAM (Apt text fields and menu items); fallback: a PCSX2 patch (pnach) that adds a small MIPS hook writing text pointers to a buffer the companion reads (the PS2 equivalent of PPSSPP's log-only breakpoints).
+- 2026-10-30, player approved: the emulator they supplied is NOT used.
+  It is PCSX2 1.6.0 (pcsx2.exe PE timestamp 2020-05-06 18:11:42, i386 32-bit, old plugin system: GSdx32, LilyPad, SPU2-X, wxWidgets UI).
+  It has no PINE IPC, no exported EEmem, no savestate control from outside.
+  Replaced by PCSX2 v2.8.2 (64-bit, Qt UI, PINE, EEmem export) in the project folder.
+  The old copy in Desktop\soft\123\other\Playstation 2 is left untouched.
+- 2026-10-30, recon verdict: HARD but doable. Reasons: offline game with no protection;
+  PCSX2 2.8.2's PINE (memory read and write, savestates, game ID) and exported EEmem give an outside program full memory access;
+  a PS2 sibling mod (DBZ BT2) proves the route; turn-based battles need no reflexes and the UI elements have names.
+  Costs: stripped MIPS code, no RAM map for SLES-52801, no remote breakpoints in PCSX2 (unlike PPSSPP's debugger), game data packed in unknown "LRTC" containers, free 3D exploration needs a scanner and autowalk.
+- 2026-10-30, planned route: PCSX2 2.8.2 portable in pcsx2\ with PINE on (slot 28011);
+  a Python 3.12 companion (prismatoid for NVDA, as in the PSP and GBA projects) that is also the launcher: it starts PCSX2 with the ISO, checks the game ID SLES-52801 over PINE, reads RAM (PINE for small reads, ReadProcessMemory at EEmem for big scans), and presses buttons by sending keys to the PCSX2 window.
+  Text capture first by polling RAM (Apt text fields and menu items);
+  fallback: a PCSX2 patch (pnach) that adds a small MIPS hook writing text pointers to a buffer the companion reads (the PS2 equivalent of PPSSPP's log-only breakpoints).
 - Top risk and settling test: whether the menu items, the focused item and dialogue text can be found in RAM without breakpoints. The inject stage proves the route with a companion log line holding the game ID and a word read from RAM; screen-text then searches RAM for a visible menu word.
 - 2026-10-30: BIOS files copied from the supplied emulator's bios folder into pcsx2\bios (PAL BIOS for a PAL disc: SCPH-70004_BIOS_V12_PAL_200.BIN, SHA-1 434bc0b4eb4827da0773ec0795aadc5162569a07; also 30004R V6 PAL, scph10000, scph39001).
 - 2026-11-28, player: the PS2 emulator is dropped; the mod targets the native PC port TLOTR_TTA_Recomp with the US
@@ -826,13 +840,39 @@ Game menus (2026-10-30, Claude on the dev copy: RAM snapshots after each key pre
 - P+0x18 = selected index, P+0x14 = selected item id (equal to the index in most menus; memory card: Retry 0, Continue 3); -1 = never opened or reset after leaving the scene.
 - P-0x0C = 1 once the menu was activated; 0 while only prepared (title object holds index 0 while the language select is on screen, self-test 02:52:15). A closed menu keeps 1 and its index until its scene resets it, so the reader speaks on changes only.
 - Item array pointer and count: P+0x24 / P+0x28 for class 0x003810D8, P+0x8C / P+0x90 for class 0x003810B0. The word right after (P+0x30 or P+0x98) is a scratch item whose first word is the item class, which gives the entry layout. The scratch item is NOT the selected item (title menu held "More" while "New Game" was selected).
-- Entry layouts by item class: 0x003804C8 language (size 0x18: id, key "titl_ENG", ?, text pointer at +0x10, style); 0x00380558 title menu and its sub-menus (size 0x10: id, text pointer, style, 0); 0x00380720 memory card dialog (size 0x48: id, inline text at +4, style at +0x44); 0x00380920 battle actions (size 0x28: code "Aspr"/"BTnt"/"Skip", name pointer, style, hint pointer at +0x0C); 0x00380968 battle "whose turn" (name pointer at +8, e.g. "Berethor"; size HYPOTHESIS).
+- Entry layouts by item class: 0x003804C8 language (size 0x18: id, key "titl_ENG", ?, text pointer at +0x10, style);
+  0x00380558 title menu and its sub-menus (size 0x10: id, text pointer, style, 0);
+  0x00380720 memory card dialog (size 0x48: id, inline text at +4, style at +0x44);
+  0x00380920 battle actions (size 0x28: code "Aspr"/"BTnt"/"Skip", name pointer, style, hint pointer at +0x0C);
+  0x00380968 battle "whose turn" (name pointer at +8, e.g. "Berethor"; size HYPOTHESIS).
 - Style word 0x0038B218 marks the highlighted entry, 0x00388B08 or 0x003847C0 a normal one (seen, not used yet).
-- P+0x04 and P+0x08 point to the menu's Apt clip name and update function name. All 24 objects (st_0 snapshot): 003AFE74 iExp.UpdateExpItem, 003AFF30 iExp.UpdateSkillItem, 003AFFA4 iTreas.UpdateTreasItem, 003B00D0 iSwap.UpdateSwapItem, 003B0174 iCStatus.UpdateStatusItem (battle turn owner), 003B0464 iAMenu.UpdateMenu0Item (battle actions), 003B0538 iAMenu.UpdateMenu1Item, 003B1DA0 iMain.UpdateMainItem (Start menu commands), 003B1E28 iNavm.UpdateMainItem (Start menu tabs), 003B1F28 iMain.UpdatePartyItem (party list), 003B1FA4 iStat.UpdateAbilityItem, 003B2004 iSkill.UpdateCatItem, 003B20C8 iSkill.UpdateSklItem, 003B225C iItems.UpdateItemItem, 003B2348 iInv.UpdateCatItem, 003B2414 iInv.UpdateWeaItem, 003B2748 iQuest.UpdateQuestItem, 003B280C iQuest.UpdateChapterItem, 003B29F8 iOptions.UpdateOptionsItem, 003B4088 iPopup.UpdateMenuItem (all yes/no and memory card pop-ups), 003B4364 iTitle.UpdateStartItem (title menu and More), 003B43B8 iTitle.UpdateCreditsItem, 003B4470 iPalMenu.UpdatePalItem (language), 003B4998 iCard.UpdateSlotItem.
-- More entry layouts: 0x00380BC8 Options (size 0x24: id, has-two-values flag, value index, name ptr, style, value 0 ptr, value 1 ptr, help ptr, fixed text ptr used when the flag is 0, e.g. Difficulty "Medium"); 0x00380E98 Start menu commands and tabs (size 0x44, name ptr at +4); 0x00380E50 party list (size 0x38: index, name ptr, style, HP text "177/177" inline at +0x0C, AP text "65/65" inline at +0x1C); 0x00380E08 Stats abilities (size 0x18: index, name ptr "Strength:", description ptr, style, value, base value).
-- Pop-up message on screen: the word at 0x003B2B94 points to the message box (0 when none, st_0 and tm_0); the text follows the class words 0x0038CFC8 0x0038CFD8 inside the box (box 003B2EA0 memory card text, box 003B33B8 "You received an Epic Scene..."); "_" stands for a non-breaking space. Tutorial pop-ups do NOT follow this: during "Adventure Mode: ..." the pointer stays 003B2EA0 whose text is already the next tip "Scenes: Gandalf...", and the shown text sits at 003B2C2C after other class words (0x0038CF58 0x0038CF68); 0x003B2B88 is 3 then, 1 during the yes/no question, 0 with none (HYPOTHESIS: message kind).
+- P+0x04 and P+0x08 point to the menu's Apt clip name and update function name.
+  All 24 objects (st_0 snapshot): 003AFE74 iExp.UpdateExpItem, 003AFF30 iExp.UpdateSkillItem,
+  003AFFA4 iTreas.UpdateTreasItem, 003B00D0 iSwap.UpdateSwapItem,
+  003B0174 iCStatus.UpdateStatusItem (battle turn owner), 003B0464 iAMenu.UpdateMenu0Item (battle actions),
+  003B0538 iAMenu.UpdateMenu1Item, 003B1DA0 iMain.UpdateMainItem (Start menu commands),
+  003B1E28 iNavm.UpdateMainItem (Start menu tabs), 003B1F28 iMain.UpdatePartyItem (party list),
+  003B1FA4 iStat.UpdateAbilityItem, 003B2004 iSkill.UpdateCatItem, 003B20C8 iSkill.UpdateSklItem,
+  003B225C iItems.UpdateItemItem, 003B2348 iInv.UpdateCatItem, 003B2414 iInv.UpdateWeaItem,
+  003B2748 iQuest.UpdateQuestItem, 003B280C iQuest.UpdateChapterItem, 003B29F8 iOptions.UpdateOptionsItem,
+  003B4088 iPopup.UpdateMenuItem (all yes/no and memory card pop-ups),
+  003B4364 iTitle.UpdateStartItem (title menu and More), 003B43B8 iTitle.UpdateCreditsItem,
+  003B4470 iPalMenu.UpdatePalItem (language), 003B4998 iCard.UpdateSlotItem.
+- More entry layouts: 0x00380BC8 Options (size 0x24: id, has-two-values flag, value index, name ptr, style, value 0 ptr, value 1 ptr, help ptr, fixed text ptr used when the flag is 0, e.g.
+  Difficulty "Medium"); 0x00380E98 Start menu commands and tabs (size 0x44, name ptr at +4);
+  0x00380E50 party list (size 0x38: index, name ptr, style, HP text "177/177" inline at +0x0C, AP text "65/65" inline at +0x1C);
+  0x00380E08 Stats abilities (size 0x18: index, name ptr "Strength:", description ptr, style, value, base value).
+- Pop-up message on screen: the word at 0x003B2B94 points to the message box (0 when none, st_0 and tm_0);
+  the text follows the class words 0x0038CFC8 0x0038CFD8 inside the box (box 003B2EA0 memory card text, box 003B33B8 "You received an Epic Scene...");
+  "_" stands for a non-breaking space.
+  Tutorial pop-ups do NOT follow this: during "Adventure Mode: ..." the pointer stays 003B2EA0 whose text is already the next tip "Scenes: Gandalf...", and the shown text sits at 003B2C2C after other class words (0x0038CF58 0x0038CF68);
+  0x003B2B88 is 3 then, 1 during the yes/no question, 0 with none (HYPOTHESIS: message kind).
 - Start skips cutscenes; Cross closes tutorial tips and the "Quest Journal updated" notice (Start does nothing while it is up). L1/R1 switch the character on the Stats screen; L2/R2 switch Start menu tabs.
-- Memory cards (state before 2026-10-30 21:57, see Game folder changes): pcsx2\memcards\Mcd001.ps2 and Mcd002.ps2 were 8 MB and blank (every byte 0xFF; emulog "McdSlot 0 [File]: Mcd001.ps2 [8 MB, UNFORMATTED]"), so the game says "The memory card (PS2) in MEMORY CARD slot 1 is unformatted." at every start. The game formats it itself: its string table holds GDS_formatprompt / GDS_newunformatted "...is unformatted. Format memory card (PS2)?", GDS_formatting, GDS_formaterror, GDS_formatdeclined (snapshot mm_0 at 0x00513b54-0x005140e3). HYPOTHESIS: the format question comes at the first save; answer Yes. No emulator setting needed.
+- Memory cards (state before 2026-10-30 21:57, see Game folder changes): pcsx2\memcards\Mcd001.ps2 and Mcd002.ps2 were 8 MB and blank (every byte 0xFF;
+  emulog "McdSlot 0 [File]: Mcd001.ps2 [8 MB, UNFORMATTED]"), so the game says "The memory card (PS2) in MEMORY CARD slot 1 is unformatted." at every start.
+  The game formats it itself: its string table holds GDS_formatprompt / GDS_newunformatted "...is unformatted.
+  Format memory card (PS2)?", GDS_formatting, GDS_formaterror, GDS_formatdeclined (snapshot mm_0 at 0x00513b54-0x005140e3).
+  HYPOTHESIS: the format question comes at the first save; answer Yes. No emulator setting needed.
 - Texts are UTF-8 ("Português" = bytes 50 6F 72 74 75 67 75 C3 AA 73) in the game's string table (0x00BA0000 area after language select, in the chosen language). The title submenu, battle names and hints all come from it.
 - Battle action list: Attack / Taunt Foe / Skip with hints "Attack a single target.", "Exclusively draw an enemy into combat.", "Skip this turn in the battle queue." (menutest 875-882).
 - Battle text lives as ActionScript strings (EA Apt) in a heap that moves between snapshots: diffs with only 2 snapshots per index gave hundreds of false hits there. Use the static C++ menu objects instead.
@@ -845,30 +885,70 @@ World and positions (2026-10-30, Claude on the dev copy, savestate 8 = first fre
 - Height is the second float (y, about -40 here, the ground); x and z are the ground plane.
 - The hero's transform node (heap, 0x00CD05E0 in that run): parent pointer at +0, 4x4 matrix at +0x10 (rows: right, up, forward), position at +0x40. Forward row (+0x30) = facing: (-0.786, 0, -0.618) before, (0.346, 0, 0.938) after walking back (the hero turns round). The .bss record 0x003A6EB0 holds the same matrix (rows at +0, +0x10, +0x20, position at +0x30).
 - Scene-node table (not used by the mod): the word at 0x0035AC0C points to the world root W; W+0x120 = array of node pointers, W+0x124 = count (307). Nodes of class 0x00383B78 hold a 4x4 matrix at +0x80 (position +0xB0); they mix triggers, sounds and models and carry no name.
-- Entity pool (what the scanner uses; snapshots pos_1, chest_post; live reads 16:07): the word at 0x003BA118 (.bss) points to the first slot; slots are 0x290 bytes; +0x00 next slot (0 ends), 4x4 matrix at +0x10 (rows right, up, forward), position x, y, z at +0x40, +0x80 runtime index, +0x84 name id, +0x88 type; empty slots have name id 0 (14 at the end of the chain). Chapter 1 start: 120 slots, 106 used. HYPOTHESIS: the same address serves other chapters.
+- Entity pool (what the scanner uses; snapshots pos_1, chest_post;
+  live reads 16:07): the word at 0x003BA118 (.bss) points to the first slot;
+  slots are 0x290 bytes; +0x00 next slot (0 ends), 4x4 matrix at +0x10 (rows right, up, forward), position x, y, z at +0x40, +0x80 runtime index, +0x84 name id, +0x88 type;
+  empty slots have name id 0 (14 at the end of the chain). Chapter 1 start: 120 slots, 106 used.
+  HYPOTHESIS: the same address serves other chapters.
 - Names: the level file in RAM holds a "Cnam" chunk (bytes "manC", size, ?, count, then entries id u32 + name[28]); in chapter 1 at 0x0087B580, 1675 names, ids from 0x03E8 (Eregion_PlayerStart, Trig_Zone01, EregionChest_01 = 0x0699...). A small global Cnam (31 names, 0x00739E80) also exists; the level one is the largest.
-- Entity types (pool +0x88): 0x22 containers: EregionChest_NN (60 in the name table), Container_Invisible_NN, gamesave01..08, and *_Buffer_N parked at height -200; 0x00 map markers MapBlink_RecMap, EquipOtpst, DefCarav, FindHad, ElfAlt, ResCah, WesMoria (all flags equal; meaning HYPOTHESIS: quest places); 0x06 PenGate_Blocker01/02; 0x19 sound sources AA_*, Audio_Actor_*. No hero, party member or enemy in the pool.
+- Entity types (pool +0x88): 0x22 containers: EregionChest_NN (60 in the name table), Container_Invisible_NN, gamesave01..08, and *_Buffer_N parked at height -200;
+  0x00 map markers MapBlink_RecMap, EquipOtpst, DefCarav, FindHad, ElfAlt, ResCah, WesMoria (all flags equal;
+  meaning HYPOTHESIS: quest places); 0x06 PenGate_Blocker01/02; 0x19 sound sources AA_*, Audio_Actor_*.
+  No hero, party member or enemy in the pool.
 - Container state: +0x174 / +0x178 = 2 / 4 when far and closed, 2 / 1 when the hero is near (Chest_054 at about 5 m), 0 / 2 once opened, still 0 / 2 at 16 m. Open = +0x174 is 0. After loading a memory-card save: UNTESTED.
 - In-game check: Chest_054 at (-227.9, -40.8, -201.1) was on screen where the pool said; its tutorial tip "Chests: ..." came at 4.4 m; Cross opened it: "Berethor:  3rd Age Gondorian Scouting Shield".
 - Trigger handles (signature +0x24 = 0x00020AF0, name id at +4, placement blob at +0x1C with position at blob+0x70; tools\handles.py): 228 in chapter 1, mostly Trig_Zone*, AT_* sound zones, Trig_*Teleport* zone links, Trig_OrcAmbush01, Trig_OrcWarBand05_01/02 (scripted fights), Trig_Tutorial_Chest. Not in the scanner yet.
 - Battles: no enemy is placed in the level; fights start from trigger zones (Trig_OrcAmbush01, Trig_OrcWarBand*) and random encounters ("Encounter" strings next to the hero object, EncounterLibrary.cpp in the ELF). The player remembers the same.
-- Game mode (snapshots of every screen, table in this session): 0x0035AFAC is not 0 only in battle (9 scripted Nazgul fight, 6 orc fight); 0x003B1AE4 = 1 while walking (also with a tip or question up), 0 with the Start menu open, in battle, on the title screen; after-battle screens have 0x003A3DE0 = 1 and 0x003A3E18 = 1 (title and Options have 0x003A3E18 = 0). battle.mode(): battle / explore / message (walking with 0x003B2B88 != 0) / results / other.
-- Battle participants: entries of 0x18 bytes from 0x003A4980, slot pointer at +8 (party slots and enemy slots; the table is reordered by the turn queue, and keeps the last battle afterwards). Character slots (party 0x00CD05E0 Berethor, 0x00CD1440 Idrial in that run; enemies in the 0x003BA11C pool): type +0x88 (0x0D enemy, 0x00630008 party, 4 = defeated/removed), runtime number +0x80, HP +0x9C, max HP +0xD98, max AP +0xD9C, AP u16 at +0xA5E, +0xAA0 -> NPC record (class key "isej_sold_1h_sh", then 16-byte keys npc_isejsold_nm / _sn / _hn / npc_orcj_rc). Proven: orc HP 102 -> 67 -> 28 -> 0 after hits, Berethor 177 -> 141.
+- Game mode (snapshots of every screen, table in this session): 0x0035AFAC is not 0 only in battle (9 scripted Nazgul fight, 6 orc fight);
+  0x003B1AE4 = 1 while walking (also with a tip or question up), 0 with the Start menu open, in battle, on the title screen;
+  after-battle screens have 0x003A3DE0 = 1 and 0x003A3E18 = 1 (title and Options have 0x003A3E18 = 0).
+  battle.mode(): battle / explore / message (walking with 0x003B2B88 != 0) / results / other.
+- Battle participants: entries of 0x18 bytes from 0x003A4980, slot pointer at +8 (party slots and enemy slots;
+  the table is reordered by the turn queue, and keeps the last battle afterwards).
+  Character slots (party 0x00CD05E0 Berethor, 0x00CD1440 Idrial in that run;
+  enemies in the 0x003BA11C pool): type +0x88 (0x0D enemy, 0x00630008 party, 4 = defeated/removed), runtime number +0x80, HP +0x9C, max HP +0xD98, max AP +0xD9C, AP u16 at +0xA5E, +0xAA0 -> NPC record (class key "isej_sold_1h_sh", then 16-byte keys npc_isejsold_nm / _sn / _hn / npc_orcj_rc).
+  Proven: orc HP 102 -> 67 -> 28 -> 0 after hits, Berethor 177 -> 141.
 - Names: key -> text from the chosen language's string table, found above 0x00A00000 ("npc_isejsold_nm" -> "Orc Sword Warrior", "npc_berethor_sn" -> "Berethor", "npc_wraith1_nm" -> "Ringwraith Shadow Captain"); Dutch, Swedish, Portuguese and Polish tables also sit lower in RAM (0x0056..., 0x005F..., 0x0064...). HYPOTHESIS: the chosen language is always the one above 0x00A00000.
 - Targeting: 0x003A4EE4 = number of characters an action is aimed at, slots from 0x003A4EE8 (the player's choice: 1, the enemy; "Orc Slash": 2, Berethor and Idrial). 0x003A4F40 / 0x003A4F44 hold only the first and missed the second target.
 - DRAW_TEXT 0x00416DD0 (UTF-16): copy of the last text the UI set, at every screen: menu labels, tips, target name and "102/102", enemy skill names ("Fell Slash", "Wraith Thrust", "Orc Slash"), damage "36 HP", "Missed!", then "Experience Earned", names, "+52 EXP" counting up to "+528 EXP", "Continue", "Treasure Acquired", "Party:  Lembas".
 - Battle action entries (class 0x00380920, 0x28 bytes): AP cost at +0x24 (Taunt Foe 5, Guardian Strike 20, -1 for a category). Battle status panel iCStatus (class 0x00380968, 0x24 bytes): slot, id, name ptr, style, HP, HP, AP, AP, ?; its index is the highlighted party member (whose turn, or the one aimed at).
-- Save point: walking onto gamesave01 shows a tip and "Do you want to save your game?" (Yes / No); on a blank card "...unformatted. Format memory card (PS2)?", Yes formats, then the slot list (iCard, items class 0x0037E610, 0x80 bytes: slot number +4, place name ptr +0x0C, play time inline at +0x19) and "Save complete." (dev copy, 17:2x). The memory card question is answered by the game itself: no PCSX2 setting needed.
-- Start menu screens (snapshots eq_0, eq_1, ui_0, sk_1, qu_0, stat_0; dev copy savestate 12 = the save loaded at the outpost): tab bar iNavm 0x003B1E28 index 0 Menu, 1 Stats, 2 Equip, 3 Use Item, 4 Skills, 5 Quests, 6 Scenes, 7 Options. Equip slots class 0x00380CE8 (0x20 bytes: label ptr +8 "Helm: None equipped", slot name +0x0C, help +0x10); item lists class 0x00380D30 (0x3C bytes: code "Pot1", name +8, "lEquip"/"lUnequip" +0x10, description +0x14, icon key +0x18; +0x1C is 2 for every item, not the count); Skills categories 0x00380DC0 (0x18: skill being learned +4, category +8) and skills 0x00380D78 (0x4C: name +0x10, description +0x14, state ptr +0x1C "lLearned"/"lLearning"/"lLocked", done +0x24, needed +0x28); Quests chapters 0x00380C58 (0x20: name +4, description +0x10, "  0%" inline +0x14) and quests 0x00380CA0 (size unknown, one seen: code "1101", name +4, description +0x0C, objective +0x10, status +0x14). The Use Item list (iItems) keeps its activated word P-0x0C at 0 while on screen.
-- Quest markers -> quests (chapter 1): the level's name table lists QstMsg_EquipOtpst, DefCarav, ResCah, ElfAlt, IdtoLoth, RecMap, FindHad, WesMoria, EntMoria in the order and meaning of quests qst_1101..1109_nm (Journey to the Elf Outpost, Defend the Elf Caravan, Rescue at Caradhras Pass, Find an Elf Healing Altar, Help Idrial to Lothlorien, Reclaim Elrond's Map, Find Hadhod the Dwarf, Find Moria's West Gate, Enter Into Moria): MapBlink_<same short name> is that quest's place. Other chapters: not mapped yet.
+- Save point: walking onto gamesave01 shows a tip and "Do you want to save your game?" (Yes / No);
+  on a blank card "...unformatted.
+  Format memory card (PS2)?", Yes formats, then the slot list (iCard, items class 0x0037E610, 0x80 bytes: slot number +4, place name ptr +0x0C, play time inline at +0x19) and "Save complete." (dev copy, 17:2x).
+  The memory card question is answered by the game itself: no PCSX2 setting needed.
+- Start menu screens (snapshots eq_0, eq_1, ui_0, sk_1, qu_0, stat_0;
+  dev copy savestate 12 = the save loaded at the outpost): tab bar iNavm 0x003B1E28 index 0 Menu, 1 Stats, 2 Equip, 3 Use Item, 4 Skills, 5 Quests, 6 Scenes, 7 Options.
+  Equip slots class 0x00380CE8 (0x20 bytes: label ptr +8 "Helm: None equipped", slot name +0x0C, help +0x10);
+  item lists class 0x00380D30 (0x3C bytes: code "Pot1", name +8, "lEquip"/"lUnequip" +0x10, description +0x14, icon key +0x18; +0x1C is 2 for every item, not the count);
+  Skills categories 0x00380DC0 (0x18: skill being learned +4, category +8) and skills 0x00380D78 (0x4C: name +0x10, description +0x14, state ptr +0x1C "lLearned"/"lLearning"/"lLocked", done +0x24, needed +0x28);
+  Quests chapters 0x00380C58 (0x20: name +4, description +0x10, "  0%" inline +0x14) and quests 0x00380CA0 (size unknown, one seen: code "1101", name +4, description +0x0C, objective +0x10, status +0x14).
+  The Use Item list (iItems) keeps its activated word P-0x0C at 0 while on screen.
+- Quest markers -> quests (chapter 1): the level's name table lists QstMsg_EquipOtpst, DefCarav, ResCah, ElfAlt,
+  IdtoLoth, RecMap, FindHad, WesMoria,
+  EntMoria in the order and meaning of quests qst_1101..1109_nm (Journey to the Elf Outpost, Defend the Elf Caravan,
+  Rescue at Caradhras Pass, Find an Elf Healing Altar, Help Idrial to Lothlorien, Reclaim Elrond's Map,
+  Find Hadhod the Dwarf, Find Moria's West Gate, Enter Into Moria): MapBlink_<same short name> is that quest's place.
+  Other chapters: not mapped yet.
 - String table lookups must skip copies of a key followed by nothing or by another key (quest keys also sit in key lists above 0x00A00000).
 - Trig_LROutTeleport sits 12 m above the outpost floor on a rock: the walker could not reach it from below; whether "Переход" entries help is for the player's test.
 - Camera (snapshots pos_0..5): forward vector x, y, z at 0x003B5370 ((-0.786, -0.021, -0.618) behind a hero facing the same way; turned to (-0.334, -0.139, -0.932) after the walk back), camera position at 0x003B5380 and copies at 0x003B53C0.. (about 4 m behind and 1.5 m above the hero). The stick's up walks along the forward vector's x, z.
-- Radar (research 2026-10-30, not solved): the HUD is an Apt movie ("ahud", "Radar Map - extern.ahud_ac = 1"; UI names iMapInfo, iMapPanel in the ELF). Not found so far: no radar picture among PCSX2's dumped textures (DumpReplaceableTextures on the dev copy, 58 textures: only the N letter and the red dot icon), no 2D float polylines in level coordinates, the level file's SPTH chunks are effect paths (GonTree, Photon...). A single-frame GS dump (Shift+F8, tools\gsparse.py) draws everything through PATH3 to one frame buffer; in the radar area: the black disc (tristrips, 30+27 vertices), the yellow player arrow (7 vertices, centre 2232.6,1874.3 in GS units) and untextured strips of colour (50,46,27,61) that reach far outside the disc (not the roads: no fit to the walked graph). Terrain mesh vertices sit in RAM as xyz floats on a 5 m / 2.5 m grid (0x0112EF6C.. in rad_0). Next leads: the radar fill may be drawn with a texture in VRAM produced another way, or by VU code; find the drawing code from the ELF (strings ahud_ac at 0x00538B08) with a disassembler.
+- Radar (research 2026-10-30, not solved): the HUD is an Apt movie ("ahud", "Radar Map - extern.ahud_ac = 1";
+  UI names iMapInfo, iMapPanel in the ELF).
+  Not found so far: no radar picture among PCSX2's dumped textures (DumpReplaceableTextures on the dev copy, 58 textures: only the N letter and the red dot icon), no 2D float polylines in level coordinates, the level file's SPTH chunks are effect paths (GonTree, Photon...).
+  A single-frame GS dump (Shift+F8, tools\gsparse.py) draws everything through PATH3 to one frame buffer;
+  in the radar area: the black disc (tristrips, 30+27 vertices), the yellow player arrow (7 vertices, centre 2232.6,1874.3 in GS units) and untextured strips of colour (50,46,27,61) that reach far outside the disc (not the roads: no fit to the walked graph).
+  Terrain mesh vertices sit in RAM as xyz floats on a 5 m / 2.5 m grid (0x0112EF6C.. in rad_0).
+  Next leads: the radar fill may be drawn with a texture in VRAM produced another way, or by VU code;
+  find the drawing code from the ELF (strings ahud_ac at 0x00538B08) with a disassembler.
 - PCSX2 dev-copy settings for this research are back to normal (DumpReplaceableTextures = false, GSDumpCompression = 2).
-- Teleport (dev copy 2026-10-30, savestate 8, tools\tele.py and livetest): the hero position has ten copies (0x003A4020, 0x003A6EE0, 0x003D0AB0, 0x00402E50, 0x004AA6C0, 0x004AA8C0, 0x004C0D00, 0x00C33E30, transform node +0x40 and +0x50 at 0x00CD0620/30). Writing 0x004C0D00 moved seven copies on the next frame and the hero stayed; writing any other copy alone was undone. After the write: the chest tip fired, W/S walked from the new place, Cross opened Chest_054 once he faced it (the Cross prompt appeared after a stick push toward it). Teleport to the quest marker MapBlink_RecMap (114 m, "выше") put him on the ground at -32.0 and the scripted battle "Murder of Crows" started at once: story zones fire on teleport too.
+- Teleport (dev copy 2026-10-30, savestate 8, tools\tele.py and livetest): the hero position has ten copies (0x003A4020, 0x003A6EE0, 0x003D0AB0, 0x00402E50, 0x004AA6C0, 0x004AA8C0, 0x004C0D00, 0x00C33E30, transform node +0x40 and +0x50 at 0x00CD0620/30).
+  Writing 0x004C0D00 moved seven copies on the next frame and the hero stayed;
+  writing any other copy alone was undone.
+  After the write: the chest tip fired, W/S walked from the new place, Cross opened Chest_054 once he faced it (the Cross prompt appeared after a stick push toward it).
+  Teleport to the quest marker MapBlink_RecMap (114 m, "выше") put him on the ground at -32.0 and the scripted battle "Murder of Crows" started at once: story zones fire on teleport too.
 - Camera zones (dev copy 2026-10-30, hero at -211, -174.8 near Chest_033): the camera forward at 0x003B5370 jumped from -123 to 23 degrees (and back) when the hero crossed an invisible line, while W stayed held the hero kept walking the same way (the game latches the stick direction until it changes). Steering that re-read the camera at once walked him back and forth over the line.
-- Message boxes: slots of 0x28C bytes from 0x003B2C24 (Adventure tip, Scenes tip, Quest Journal notice, Epic question, Chests tip, loot...), each with a slot number at mark-0x10 and a word at mark-4 that turns 1 once the box was shown (HYPOTHESIS: the Scenes tip kept 0). 0x003B2B88 = 1 while a question or notice is on screen (0x003B2B94 then points to it), 0 after it closes (the pointer may stay), 3 while tutorial tips are queued (the pointer then holds the next tip).
+- Message boxes: slots of 0x28C bytes from 0x003B2C24 (Adventure tip, Scenes tip, Quest Journal notice, Epic question, Chests tip, loot...), each with a slot number at mark-0x10 and a word at mark-4 that turns 1 once the box was shown (HYPOTHESIS: the Scenes tip kept 0).
+  0x003B2B88 = 1 while a question or notice is on screen (0x003B2B94 then points to it), 0 after it closes (the pointer may stay), 3 while tutorial tips are queued (the pointer then holds the next tip).
 
 Injection self-test (2026-10-30, companion.log, build inject-2):
 - `PINE connected: PCSX2 v2.8.2` 1 s after start.
@@ -877,8 +957,19 @@ Injection self-test (2026-10-30, companion.log, build inject-2):
 - The host address of EEmem changes every run (0x13faa940000, 0x26e00000000, 0x1c480000000...): always read it from the export.
 - Game patches file SLES-52801_614F4CF4.pnach exists in PCSX2's patch database (emulog "Found 2 game patches"; not enabled, contents not read).
 
-- 2026-10-30, ISO 9660 parse (scratchpad isols.py): system id "PLAYSTATION", 2244272 sectors. /SYSTEM.CNF (BOOT2 = cdrom0:\SLES_528.01;1, VER = 1.01, VMODE = PAL); /SLES_528.01 (2762380 bytes, the game's main program); /MODULES/*.IRX (IOP modules AUDIOPF, DBCMAN, DS2U_D, LIBSD, MCMAN, MCSERV, SIO2D, SIO2MAN, IOPRP280.IMG); /DATA/LOADONCE.SCP; /DATA/MOVIES/<chapter>/*.PS2 cutscene videos (folders E3C3F, E3C2F, E3C1F, E2C5F...: episode and chapter numbering). Full listing 161 entries: besides movies, /DATA/LOADONCE.SCP (64 KB), /DATA/GAME/GLOBSCEN.SAS (756514816 bytes) and GLOBSCEN.SCP, and per-chapter pairs /DATA/GAME/E01C/E01C01.SAS + .SCP ... E03C, E98C. No loose text, font or language files.
-- 2026-10-30, ELF SLES_528.01 (scratchpad elfinfo.py): ELF32 MIPS, entry 0x00110008, 47 sections, .text 0x00110000 (2327088 bytes), .data 0x00358a00, .rodata 0x00384480, .bss 0x003a0b80 (685608 bytes); no .symtab (stripped). Leftover source paths in strings name modules: Subtitle/Subtitle.c, SPECIF/UFont.c, LL/LLFont.c, DTB/QuestDTB.c, NpcDTB.c, StoryCardDTB.c, ChapterDTB.c, ExperienceDTB.c, WeaponDTB.c, Kernel/EntityManager.c, RegionManager.c, TriggerManager.c, CreditsManager.c, Encounters/EncounterLibrary.cpp, Combat/NegotiateCombat.c, Camera/CamTools.c, Stream/ZoneManager2.c, ScriptObjects/ScriptObjects.c; "Animation/ChrCntl_AnimLib/app_rotk" (RotK code base); "Lua 4.0" and Lua error texts; "Havok - Build"; UI names iAMenu, UpdateMenuItem(s), ActivateMenu0/1/2, UpdateHelpText, ShowTitleMenu, ShowStartMenu, ShowPalMenu, iPopup.iPopup.parts.txt.iText, iInv, iItems, iQuest, iSkill, iStory, iTreas, iMap, navigationmenu, createTextField, textColor, AptSlotBig, AptTrace.
+- 2026-10-30, ISO 9660 parse (scratchpad isols.py): system id "PLAYSTATION", 2244272 sectors.
+  /SYSTEM.CNF (BOOT2 = cdrom0:\SLES_528.01;1, VER = 1.01, VMODE = PAL);
+  /SLES_528.01 (2762380 bytes, the game's main program);
+  /MODULES/*.IRX (IOP modules AUDIOPF, DBCMAN, DS2U_D, LIBSD, MCMAN, MCSERV, SIO2D, SIO2MAN, IOPRP280.IMG);
+  /DATA/LOADONCE.SCP;
+  /DATA/MOVIES/<chapter>/*.PS2 cutscene videos (folders E3C3F, E3C2F, E3C1F, E2C5F...: episode and chapter numbering).
+  Full listing 161 entries: besides movies, /DATA/LOADONCE.SCP (64 KB), /DATA/GAME/GLOBSCEN.SAS (756514816 bytes) and GLOBSCEN.SCP, and per-chapter pairs /DATA/GAME/E01C/E01C01.SAS + .SCP ...
+  E03C, E98C. No loose text, font or language files.
+- 2026-10-30, ELF SLES_528.01 (scratchpad elfinfo.py): ELF32 MIPS, entry 0x00110008, 47 sections, .text 0x00110000 (2327088 bytes), .data 0x00358a00, .rodata 0x00384480, .bss 0x003a0b80 (685608 bytes);
+  no .symtab (stripped).
+  Leftover source paths in strings name modules: Subtitle/Subtitle.c, SPECIF/UFont.c, LL/LLFont.c, DTB/QuestDTB.c, NpcDTB.c, StoryCardDTB.c, ChapterDTB.c, ExperienceDTB.c, WeaponDTB.c, Kernel/EntityManager.c, RegionManager.c, TriggerManager.c, CreditsManager.c, Encounters/EncounterLibrary.cpp, Combat/NegotiateCombat.c, Camera/CamTools.c, Stream/ZoneManager2.c, ScriptObjects/ScriptObjects.c;
+  "Animation/ChrCntl_AnimLib/app_rotk" (RotK code base); "Lua 4.0" and Lua error texts; "Havok - Build";
+  UI names iAMenu, UpdateMenuItem(s), ActivateMenu0/1/2, UpdateHelpText, ShowTitleMenu, ShowStartMenu, ShowPalMenu, iPopup.iPopup.parts.txt.iText, iInv, iItems, iQuest, iSkill, iStory, iTreas, iMap, navigationmenu, createTextField, textColor, AptSlotBig, AptTrace.
 - 2026-10-30: LOADONCE.SCP and GLOBSCEN.SCP both start with "LRTC" 0x18; the words Berethor, Gandalf, New Game, Load Game, Options are not in them as ASCII or UTF-16 (text is elsewhere or compressed).
 
 ## Pitfalls
@@ -1162,19 +1253,34 @@ One line per in-game test: date, what was tested, result.
 - 2026-10-30 02:37-02:45 (Claude, dev copy, tools\menutest.py): language, memory card, title, More sub-menu and battle action list each gave one MENU line per move with the right label; Portuguese labels decode correctly.
 - 2026-10-30 02:52 (Claude, main copy, silent): menus-1 spoke "New Game" during the language screen (title object prepared early); fixed with the P-0x0C activated check.
 - 2026-10-30 02:54-02:56 (Claude, dev copy through the launcher, --settings=tools\dev_settings.json, silent): English, Continue, New Game, Load Game, More, Evil Mode, Options, New Game after going back; no stray line.
-- 2026-10-30 03:03-03:08 (player, shortcut, menus-1): player: "все озвучивается". Log: language list down and up, memory card Retry/Continue, title menu, More (Evil Mode, Options, Credits, Main Menu), "Berethor" then the battle actions with hints, one line per move. Gaps in the log: the Options screen (P=003B29F8, item class 00380BC8) and the Start menu screens (P=003B1DA0, 003B1E28, 003B1F28, item classes 00380E98 and 00380E50) spoke "пункт без названия"; "Berethor" was cut by "Attack" (separate polls, both interrupting).
+- 2026-10-30 03:03-03:08 (player, shortcut, menus-1): player: "все озвучивается".
+  Log: language list down and up, memory card Retry/Continue, title menu, More (Evil Mode, Options, Credits, Main Menu), "Berethor" then the battle actions with hints, one line per move.
+  Gaps in the log: the Options screen (P=003B29F8, item class 00380BC8) and the Start menu screens (P=003B1DA0, 003B1E28, 003B1F28, item classes 00380E98 and 00380E50) spoke "пункт без названия";
+  "Berethor" was cut by "Attack" (separate polls, both interrupting).
 - 2026-10-30 03:4x (Claude, dev copy, menutest 5-8, menus-2): Start menu commands Equip..Options and tabs, Options rows with values ("Subtitles: Off" then "On" after Right) and help, "Difficulty: Medium", the Epic Scene question then "Yes"/"No", no doubled "Options". The Stats screen speaks only its tab name; tutorial tips stay silent.
 - 2026-10-30 15:16-15:25 (player, shortcut, menus-2): player: "все что заявлено озвучивается отлично". Log: memory card message, title, battle actions, Epic Scene question, Start menu commands, tabs, party, Options values and hints. One stale burst of 6 lines at 15:24:53 (menus rebuilt). Player hears the unformatted-card message at every start (cards blank, see Memory cards fact).
 - 2026-10-30 (Claude, dev copy, savestate 8, silent): hero walked forward twice and back once; hero position, metres, facing and the world-object table found (see World and positions).
 
 - 2026-10-30 15:5x (Claude, dev copy, savestate 8, silent): tools\goto.py walked to Chest_054; tip "Chests" at 4.4 m, opened with Cross, loot notice on screen; chest fields 2/1 -> 0/2.
 - 2026-10-30 16:05-16:07 (Claude, dev copy through the launcher, --silent, build scanner-1): key hook installed; PageDown x2, PageUp, Home, End at the language screen gave "Рядом ничего нет" (no names loaded); after loading slot 8 with F2/F3: "Сундук, 16 метров, сзади слева, 1 из 72", next "Сундук, 23 метра, впереди, 2 из 72", prev, repeat, dump of 106 slots.
-- 2026-10-30 16:2x-17:3x (Claude, dev copy, tools\livetest.py, build play-1): tips Adventure/Scenes/Quest Journal/Epic question in order; orc battle from savestate 10: "Бой. Orc Sword Warrior, здоровье 102 из 102", Delete party, PageDown enemy, "Цель: ...", "35 HP", HP after the hit, "Fell Slash" on both party members, "повержен", Experience Earned with final EXP figures, Treasure Acquired, Party: Lembas, next tips; skill submenus with AP cost; save point to formatted card slot 1; scanner at the outpost; autowalk to Chest_054 "Пришли".
+- 2026-10-30 16:2x-17:3x (Claude, dev copy, tools\livetest.py, build play-1): tips Adventure/Scenes/Quest Journal/Epic question in order;
+  orc battle from savestate 10: "Бой.
+  Orc Sword Warrior, здоровье 102 из 102", Delete party, PageDown enemy, "Цель: ...", "35 HP", HP after the hit, "Fell Slash" on both party members, "повержен", Experience Earned with final EXP figures, Treasure Acquired, Party: Lembas, next tips;
+  skill submenus with AP cost; save point to formatted card slot 1; scanner at the outpost;
+  autowalk to Chest_054 "Пришли".
 - 2026-10-30 17:4x (Claude, dev copy through the launcher, --silent, play-1): KEYS hook with End walk / F12 dump; PageDown, End, Delete, F12 on the language screen gave "Сейчас недоступно", "Отряд не найден", dump; loading a slot by F2/F3 failed because the focus change opened PCSX2's pause menu (harness).
 - 2026-10-30 18:xx (Claude, dev copy, livetest, build play-2): title with a save puts the cursor on Load Game; Load Game slot read; Start menu Equip, Use Item (Kingsfoil used), Skills, Quests, Stats read; tab changes re-read; scanner quest markers named; orc battle regression: turn names queued, no status-panel interruption.
-- 2026-10-30 19:xx (Claude, dev copy, walktest/explore, build play-3): camera-relative scanner directions and categories; autowalk with layout fix, routes and wall bending; explore.py baked the chapter 1 map (10 minutes of tools\explore.py from the forest start reached 486 nodes around the start, the Chest_054 trail, the ambush spot and the outpost approach (companion\maps\1675_TriggerStart_Eregion_PlayerStart.json); stopped early when the player asked for a better approach).
-- 2026-10-30 20:02-20:14 (player, shortcut, play-4): player: "читается все хорошо, но навигация ужасна", "все в сканере страшно лагает". Log: End (camera turn) took up to 12 s per press and held the key queue, so PageDown/Home pressed meanwhile spoke in bursts (20:08:23); at the forest start the camera did not turn at all (-177 off after 12 s) yet the mod said "впереди"; autowalk "Не могу пройти" twice (Chest_033 38 m, outpost marker 143 m); beacon never used.
-- 2026-10-30 21:57-21:59 (Claude, player's copy through the launcher, --silent, play-5): with the copied card no "unformatted" message, title cursor on Load Game, slot read "1, Eregion Elven Outpost, время 0:11:31"; F3 at the slot list loaded the forest start (hero -214.9 -39.6 -181.9, mode explore), with one stray "No" spoken on load (Epic question menu restored by the savestate); PCSX2 closed normally (exit 0), ini kept PINE and the card.
+- 2026-10-30 19:xx (Claude, dev copy, walktest/explore, build play-3): camera-relative scanner directions and categories;
+  autowalk with layout fix, routes and wall bending;
+  explore.py baked the chapter 1 map (10 minutes of tools\explore.py from the forest start reached 486 nodes around the start, the Chest_054 trail, the ambush spot and the outpost approach (companion\maps\1675_TriggerStart_Eregion_PlayerStart.json);
+  stopped early when the player asked for a better approach).
+- 2026-10-30 20:02-20:14 (player, shortcut, play-4): player: "читается все хорошо, но навигация ужасна", "все в сканере страшно лагает".
+  Log: End (camera turn) took up to 12 s per press and held the key queue, so PageDown/Home pressed meanwhile spoke in bursts (20:08:23);
+  at the forest start the camera did not turn at all (-177 off after 12 s) yet the mod said "впереди";
+  autowalk "Не могу пройти" twice (Chest_033 38 m, outpost marker 143 m); beacon never used.
+- 2026-10-30 21:57-21:59 (Claude, player's copy through the launcher, --silent, play-5): with the copied card no "unformatted" message, title cursor on Load Game, slot read "1, Eregion Elven Outpost, время 0:11:31";
+  F3 at the slot list loaded the forest start (hero -214.9 -39.6 -181.9, mode explore), with one stray "No" spoken on load (Epic question menu restored by the savestate);
+  PCSX2 closed normally (exit 0), ini kept PINE and the card.
 - 2026-10-30 2x:xx (Claude, dev copy, livetest, build play-5): teleport to Chest_033 (2 m after), back, teleport to Chest_054 then Cross opened it, teleport to the RecMap marker (on the ground, scripted battle started); autowalk to Chest_054 in 5 s; Chest_033 unreachable by walking (wall), walk ends with the teleport hint.
 - 2026-10-30 20:xx (Claude, dev copy, livetest, build play-4): camera turn measured (H +140 deg/s, F -140, T/G none, hero does not move); End turned the camera to Chest_033 behind-left (2 deg off), beacon pan and pitch as expected; no navmesh in the program's strings (only menu names with "Nav").
 - 2026-11-28 02:30 (Claude, port v0.1.4, headless, silent): new game with pad_explore.txt to frame 15000: boot, first
@@ -1202,13 +1308,31 @@ One line per in-game test: date, what was tested, result.
 - 2026-11-29 06:46-06:50 (Claude, port test copy): trigwalk to Trigger_Hive_Riders1 -> "Riders on the West side of the Warg hive" completed (pr09 state 2), pr11 started; the bridge guards had sent the hero back to the village once (Trigger_Bridge_Guards 602, 10).
 - 2026-11-29 06:50-07:05 (Claude, dev PCSX2, goalwalk): forest -> Elf Outpost marker done; no goal until the hero left by the door, then MapBlink_DefCarav; Elf Caravan battle lost (real battle), chapter restarted; god mode added, slot 1 reloaded, bot restarted.
 - 2026-11-29 07:30-09:30 (Claude, port test copy, goalwalk + fixes): Plains of Rohan finished: riders near the Edge of Fangorn, the bridge, the Snowbourne winches, the Great Hall, Morwen's Family (Eaoden joined, party 6); level changed to Helm's Deep (1041_..._Trig_Water) at 09:29.
-- 2026-11-29 14:32-14:49 (Claude, dev PCSX2, goalwalk battle rule + god mode): the WATCHER IN THE WATER DEFEATED by the bot (Spirit Powers: Loudwater Fury, Flaming Fury; Company Might; Circle out of greyed lists): trophies "Elfstone of Nimble Crafting. Shelob Slime", then West Moria loaded (level 966_Enc01_Watcher_E1C2_Enc02_Balins_E1C2). Chapter 1 complete in PCSX2 with the story fight starting by itself (no F9).
-- 2026-11-29 15:00-17:15 (Claude, dev PCSX2, keys input, kill + calm + stat points): West Moria quests 1202/1204/1205 done, runes, book, middle quest, then East Moria Statue / Shaman / Bow / Armor done in about 25 minutes; stuck at KD_Blinky (the old catwalk gap; only the drum part loaded, 2469 triangles). Dev "tp" did not move the hero in Moria (0x4d8260 is the Eregion hero copy; HYPOTHESIS: another address per level).
+- 2026-11-29 14:32-14:49 (Claude, dev PCSX2, goalwalk battle rule + god mode): the WATCHER IN THE WATER DEFEATED by the bot (Spirit Powers: Loudwater Fury, Flaming Fury;
+  Company Might; Circle out of greyed lists): trophies "Elfstone of Nimble Crafting.
+  Shelob Slime", then West Moria loaded (level 966_Enc01_Watcher_E1C2_Enc02_Balins_E1C2).
+  Chapter 1 complete in PCSX2 with the story fight starting by itself (no F9).
+- 2026-11-29 15:00-17:15 (Claude, dev PCSX2, keys input, kill + calm + stat points): West Moria quests 1202/1204/1205 done, runes, book, middle quest, then East Moria Statue / Shaman / Bow / Armor done in about 25 minutes;
+  stuck at KD_Blinky (the old catwalk gap; only the drum part loaded, 2469 triangles).
+  Dev "tp" did not move the hero in Moria (0x4d8260 is the Eregion hero copy; HYPOTHESIS: another address per level).
 - 2026-11-29 18:28-18:47 (Claude, dev PCSX2, by hand): East Moria bridge crossed (west barricade, upper walkway), trolls 5 and 6, stairs to the Mausoleum, film, Goblin Chieftain fight; emulator bot restarted 18:47.
-- 2026-11-29 18:50-20:50 (Claude, dev PCSX2, by hand + level files): Mausoleum: orb on the tomb gave "3rd Age Rohan Steel Long Sword" (Cross at (103.6, 96.4, -7.4)); the hall's east walkway past the save point is blocked in game at x 111.6; full-level map shows the real way north is the LOWER floor under the Mausoleum (y 85.5, from the Cat2 stairs foot (117.75, -66) north, zone triggers Mau3/Mau4 at (105-107, 87.6, -37.4)) and stairs x 124-128 from z -22 (94.7) down to the east hall (85.56) where Maus_Enc05 waits; random battles every few seconds in Hall3 (calm does not hold them there) stopped the walk at (108.3, -71.1). Quest 1408 (Goblin Chieftain) still started. Savestate slot 3 = Mausoleum ring 19:13.
-- 2026-11-29 20:50-21:40 (Claude, dev PCSX2, full maps): mod plans over the whole level; Maus_Enc05 ambush fought, east hall loaded via Mau4/Mau5 zone triggers, walker reached the Khazad-dum bridge area (quest 1401 completed, Epic Scene offered), quests 1402-1407 completed, 1408/1409 started; bot restarted 21:39 with fired-trigger filter. Savestates: 4 catwalk side 20:52, 6 east hall 21:22, 7 Khazad-dum 21:34.
-- 2026-11-29 21:40-21:55 (Claude, dev PCSX2): EAST MORIA FINISHED. Khazad-dum: the narrow bridge x 231 z 0..33, the Balrog trigger EncTrigTest_balrog (243.5, -11.6, 40.2) starts disabled (flags 0x448; 0x800 = active from the start); walking on toward (252, 58) the Balrog fight came (Gandalf in the party, 37 s with kill mode, trophy Elfstone of Fell Shadow), then the level changed to 916_... (E02C01) with "Quest Journal updated"; the new level's full map loaded by itself. Savestate 8 = E02C01 start.
-- 2026-11-29 23:02 (Claude, player's emulator copy): new shortcut "Третья эпоха - с начала (эмулятор).lnk" (project folder and desktop) = the usual launch plus -statefile pcsx2\sstates\SLUS-21027 (EB198738).02.p2s, a copy of the dev slot 1 (Eregion forest free roam right after the healing film, party 2, hero at (-214.89, -39.62, -181.87)); tested: game opened there, mod build 22:05:51 loaded with the Eregion full map; player's slot 1 (West Gate) untouched. The player's own copy has no god/kill/calm (dev commands only).
+- 2026-11-29 18:50-20:50 (Claude, dev PCSX2, by hand + level files): Mausoleum: orb on the tomb gave "3rd Age Rohan Steel Long Sword" (Cross at (103.6, 96.4, -7.4));
+  the hall's east walkway past the save point is blocked in game at x 111.6;
+  full-level map shows the real way north is the LOWER floor under the Mausoleum (y 85.5, from the Cat2 stairs foot (117.75, -66) north, zone triggers Mau3/Mau4 at (105-107, 87.6, -37.4)) and stairs x 124-128 from z -22 (94.7) down to the east hall (85.56) where Maus_Enc05 waits;
+  random battles every few seconds in Hall3 (calm does not hold them there) stopped the walk at (108.3, -71.1).
+  Quest 1408 (Goblin Chieftain) still started. Savestate slot 3 = Mausoleum ring 19:13.
+- 2026-11-29 20:50-21:40 (Claude, dev PCSX2, full maps): mod plans over the whole level;
+  Maus_Enc05 ambush fought, east hall loaded via Mau4/Mau5 zone triggers, walker reached the Khazad-dum bridge area (quest 1401 completed, Epic Scene offered), quests 1402-1407 completed, 1408/1409 started;
+  bot restarted 21:39 with fired-trigger filter.
+  Savestates: 4 catwalk side 20:52, 6 east hall 21:22, 7 Khazad-dum 21:34.
+- 2026-11-29 21:40-21:55 (Claude, dev PCSX2): EAST MORIA FINISHED.
+  Khazad-dum: the narrow bridge x 231 z 0..33, the Balrog trigger EncTrigTest_balrog (243.5, -11.6, 40.2) starts disabled (flags 0x448;
+  0x800 = active from the start);
+  walking on toward (252, 58) the Balrog fight came (Gandalf in the party, 37 s with kill mode, trophy Elfstone of Fell Shadow), then the level changed to 916_...
+  (E02C01) with "Quest Journal updated"; the new level's full map loaded by itself. Savestate 8 = E02C01 start.
+- 2026-11-29 23:02 (Claude, player's emulator copy): new shortcut "Третья эпоха - с начала (эмулятор).lnk" (project folder and desktop) = the usual launch plus -statefile pcsx2\sstates\SLUS-21027 (EB198738).02.p2s, a copy of the dev slot 1 (Eregion forest free roam right after the healing film, party 2, hero at (-214.89, -39.62, -181.87));
+  tested: game opened there, mod build 22:05:51 loaded with the Eregion full map;
+  player's slot 1 (West Gate) untouched. The player's own copy has no god/kill/calm (dev commands only).
 - 2026-11-30 03:15-03:30 (Claude, dev PCSX2, goalwalk): Rohan story loop. All riders done (pr08-pr11
   completed, pr06 started, pr07 not started), so the bridge to Snowbourne should be open. The bot went bridge ->
   village -> bridge every 3-4 s: PIW_Bridge (-226.6, 254.2) sits 1.5 m from Trigger_SEvillage (-225.1, 254.3, the
@@ -1287,11 +1411,17 @@ One line per in-game test: date, what was tested, result.
   [SECONDS] [--file STATE]: Delete-walk self-check answering Cross/Start (dev kill/god on); run with -X utf8.
 - The PCSX2 tools below belong to the retired route.
 
-- tools\pcsx2_dev: second PCSX2 2.8.2 copy, muted, own memory cards (unformatted), PINE slot 28012. Savestates: 1 language select (Português selected), 2 memory card dialog, 3 battle target choice, 4 battle action list, 5 title menu, 6 adventure mode with the first tutorial tip, 7 Start menu open in adventure mode, 8 free roam at the first spot of chapter 1 with the tips and the Epic Scene question closed.
-- Savestates added on the dev copy: 9 orc ambush spot (free roam, party of two), 10 orc battle start (action list), 11 first save point gamesave01 at the Eregion outpost, 12 the memory-card save loaded at the outpost. The dev memory card now holds that save in slot 1. tools\itemdump.py SNAP P (menu object entries), walktest.py (scanner + autowalk + recorder, battles fought), explore.py MINUTES (bakes the map of walked places by walking to every point of interest). tools\textlog.py (logs DRAW_TEXT, target and message words while pressing keys), livetest.py (menu + battle readers + scanner + autowalk + the launcher's on_key against the dev copy), travel.py (goto with battles handled), keywalk.py, tipwalk.py.
+- tools\pcsx2_dev: second PCSX2 2.8.2 copy, muted, own memory cards (unformatted), PINE slot 28012.
+  Savestates: 1 language select (Português selected), 2 memory card dialog, 3 battle target choice, 4 battle action list, 5 title menu, 6 adventure mode with the first tutorial tip, 7 Start menu open in adventure mode, 8 free roam at the first spot of chapter 1 with the tips and the Epic Scene question closed.
+- Savestates added on the dev copy: 9 orc ambush spot (free roam, party of two), 10 orc battle start (action list), 11 first save point gamesave01 at the Eregion outpost, 12 the memory-card save loaded at the outpost.
+  The dev memory card now holds that save in slot 1.
+  tools\itemdump.py SNAP P (menu object entries), walktest.py (scanner + autowalk + recorder, battles fought), explore.py MINUTES (bakes the map of walked places by walking to every point of interest).
+  tools\textlog.py (logs DRAW_TEXT, target and message words while pressing keys), livetest.py (menu + battle readers + scanner + autowalk + the launcher's on_key against the dev copy), travel.py (goto with battles handled), keywalk.py, tipwalk.py.
 - tools\posfind.py (walk and find moving floats), matscan.py (4x4 matrices near a point), ptrs.py (words pointing into a range), ents.py (entity pool from a snapshot), handles.py (trigger handles), goto.py (steer the dev hero to x z), scantest.py (the companion's Scanner against the dev copy).
 - PINE serves one client: while the launcher runs on the dev copy, dev.py load/save time out; load slots with PCSX2's F2 (next slot) and F3 (load) instead.
-- tools\goalwalk.py now also: story-trigger fallback (no live goal for a minute -> nearest untried door / quest / rider / warp / encounter trigger from the dev "triggers" list), skips a whole goal group within 150 m when a teleport is refused, GOALWALK_GOD=1 for PCSX2. tools\trigwalk.py NAME X Z walks to one trigger with retries. tools\guidefetch.py saved the 9 IGN walkthrough chapters to research\guide\*.txt.
+- tools\goalwalk.py now also: story-trigger fallback (no live goal for a minute -> nearest untried door / quest / rider / warp / encounter trigger from the dev "triggers" list), skips a whole goal group within 150 m when a teleport is refused, GOALWALK_GOD=1 for PCSX2.
+  tools\trigwalk.py NAME X Z walks to one trigger with retries.
+  tools\guidefetch.py saved the 9 IGN walkthrough chapters to research\guide\*.txt.
 - tools\dev.py (start, stop, key, shot, save, load), snap.py (32 MB RAM snapshot to research\snaps), walk.py (keys + snapshots), ndiff.py / cdiff.py (cells that follow an index), findstr.py, hexd.py, look.py, strip.py, menutest.py (MenuReader against the dev copy), dev_settings.json (launcher on the dev copy).
 - research\snaps holds about 1.9 GB of snapshots; they can be deleted at any time.
 
