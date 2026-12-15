@@ -45,9 +45,14 @@ in a straight line with no way to skim. Write for that:
 
 `NOTEBOOK.md` carries the project from one session to the next.
 
-- Read it at the start of every task.
-- Before ending a task, update it: stage status, new proven facts (each with how it
-  was proven), decisions, pitfalls met, and one line in the test log per in-game
-  test.
+- NOTEBOOK.md is a short summary (split 2026-12-16): read it whole at the start of every
+  task, then the notes/<topic>.md file of the feature you work on (its index is in the
+  summary's "Notes files"); search all of notes/ before calling something unknown.
+- Before ending a task, update it: stage status, decisions and pitfalls that touch more
+  than one feature in the summary; new proven facts (each with how it was proven) and
+  the history of tries in the topic's notes file; one line per in-game test in
+  notes/test-log.md. A new topic gets a new notes file and an index line.
+- Keep the summary under about 300 lines: details move to their notes file word for
+  word, never dropped.
 - Replace stale lines rather than adding new ones on top: the notebook describes the
   project as it is now.

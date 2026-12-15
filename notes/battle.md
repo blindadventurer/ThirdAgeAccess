@@ -66,3 +66,9 @@ Moved word for word from NOTEBOOK.md when it was split (2026-12-16). The summary
   20/30); a warg fight came with only the first held. calmTick now rescans RAM every 120 frames for every object with
   type 0x177a at +0x10 and limits 1..600 and holds each countdown at 999 (all nine read 999).
 - Party outside battle before the first battle with Idrial: Delete says "Отряд не найден" until a battle filled the participant table.
+
+- Helm's Deep siege (2026-12-03, moved from WHERE WE STOPPED): DONE, proven on dev slot 12 (01:18-01:21): guests (type 0x0D with a guest name key: legolas, gimli, aragorn,
+  gandalf, faramir, eowyn, eomer, theoden, treebeard, haldir) count as allies: "Бой. Uruk-hai Berserker 1 ... С вами
+  сражается Legolas", Legolas's turn says his name, not "Ход врага"; ladders met under the cursor are followed
+  ("BATTLE extra", "Uruk-hai Ladder: урон 175, разрушена"); a question with answers is always spoken, even again
+  within 5 minutes, and its cursor's answer with it ("MENU popup again"); Gamling's question + "Yes" spoken.

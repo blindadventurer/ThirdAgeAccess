@@ -9,7 +9,7 @@ Moved word for word from NOTEBOOK.md when it was split (2026-12-16). The summary
   <301905384+blindadventurer@users.noreply.github.com> (git filter-branch; tree checked identical; local git config
   set to it), research\guide (IGN walkthrough text, third-party copyright) removed from all history and ignored
   (kept locally only). README.md = the GitHub page (Russian, then English).
-  - Shipped trails: toolsakemaps.py merges mod\maps\<level>.json with the player's and the dev copy's
+  - Shipped trails: tools\bakemaps.py merges mod\maps\<level>.json with the player's and the dev copy's
     *.walked.json the way navmap.cpp load() does (nodes within 0.3 m are one, edges joined, edges > 4 m dropped):
     8 levels now (Helm's Deep, Minas Tirith, Osgiliath new; Eregion 4289 nodes with the player's walks). Proven:
     the dev game loaded the merged Minas Tirith map "388 nodes (baked, walked)". Run it before each release.
@@ -19,8 +19,7 @@ Moved word for word from NOTEBOOK.md when it was split (2026-12-16). The summary
   game; player's choices: a separate PCSX2 copy, installer now, the same kind as the Dragon Age projects):
   installer\setup.cpp (from DragonAgeOriginsAccess\installer\setup.cpp: one exe, every file a resource, only
   message boxes and the standard folder / file pickers), installer\make_release.ps1 -Version X (builds the mod,
-  stages release\stage
-oot from downloads\pcsx2-v2.8.2-windows-x64-Qt.7z without updater.exe and with only
+  stages release\stage\root from downloads\pcsx2-v2.8.2-windows-x64-Qt.7z without updater.exe and with only
   ru/en translations + portable.txt + pcsx2\inis\PCSX2.ini without window places, BIOS name and the Insert
   hotkey + our xinput1_3.dll, host\pcsx2_host.exe, access\ (no dev.on), mod\maps without walked trails,
   README.txt, LICENSE (MIT, as the Dragon Age projects), licences\), compiles with VS Build Tools 18 (vcvars32),
@@ -29,7 +28,7 @@ oot from downloads\pcsx2-v2.8.2-windows-x64-Qt.7z without updater.exe and with o
   their BIOS themselves): file look, usual folders, any region works (player plays on PAL SCPH-70004), the
   picker takes the PCSX2 folder too, own console dump as the lawful way; the no-BIOS message box says the same.
   - setup.exe: install folder (default C:\Games\ThirdAgeAccess, else a folder picker), VC++ 2015-2022 x64 check
-    (PCSX2 needs MSVCP140), the player's BIOS (Documents\PCSX2ios, the installed PCSX2's folder, usual
+    (PCSX2 needs MSVCP140), the player's BIOS (Documents\PCSX2\bios, the installed PCSX2's folder, usual
     portable folders, else a picker; 4 MB images, USA first by ROMVER region letter 'A'; every small file of
     that folder copied), the disc image (picker; ISO 9660 SYSTEM.CNF must boot SLUS_210.27; chd / cso can only be
     taken on trust), shortcut "Третья эпоха (доступность)" in the folder and on the desktop (host --launch ...

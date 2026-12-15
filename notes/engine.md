@@ -102,3 +102,18 @@ RAM dump research\port\ram_15000.bin, state research\port\states\forest_14900.st
   (only -static-libgcc -static-libstdc++ and static winpthread) and imports Windows' own DLLs only.
 - A std::thread object still joinable when the game exits ends the process with "terminate called without an
   active exception" (exit 127): the DLL keeps its threads behind pointers it never destroys at exit.
+
+- Port recon (moved from the Recon stage line): The port is open source
+  and built on the player's PC, so the mod can live inside it: BozoEngine's override registry
+  (bozo::port::Registry::registerFunction(guest address, handler)) runs our C++ on the game thread at any game function,
+  with full RAM access, and can call the game's own functions. Every registered address must be in
+  runtime\*.cpp as a literal (tools\tta_overrides_list.py feeds the recompiler), so a new hook address needs a rebuild
+  (incremental, minutes), not a new port.
+- The loader in the port (moved from the Injection stage line): Route: loader built into tta.exe
+  (port_mod\runtime\tta_access.cpp + tta_access_api.h, put in by port_mod\apply_patch.py, which also patches
+  tta_port.cpp (installAccess after installDebug), tta_main.cpp (accessSetRam, accessWrapPad) and lists our files
+  in source\release_files.txt). The loader is on only when game\access\ exists; it logs to access\loader.log, hooks
+  0x216118 (main loop tick, chained before tta_debug's), 0x190a68 (string lookup) and wraps the controller input,
+  and loads game\access\access.dll from a copy in access\loaded\. Proof (headless and hidden runs): loader.log
+  "hooks: tick 0x216118 (chained), string lookup 0x190a68; 11148 game functions callable", "controller input
+  wrapped", "access.dll loaded (load 1)"; access.log "ThirdAgeAccess build ... loaded (load 1)".

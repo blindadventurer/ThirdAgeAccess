@@ -44,11 +44,6 @@ Status is one of: to do, in progress, done, blocked (with the reason).
 - WHERE WE STOPPED (2026-12-03 02:10): Helm's Deep siege fixes DONE and installed (build 01:17:55 3d4cdb8506,
   md5 2ce32151, pcsx2\access and game\access; commit 7d2506a). Player's call (2026-12-03): the remaining battle
   details are small, story progress matters most; next is checking the other multi-floor maps.
-  - DONE, proven on dev slot 12 (01:18-01:21): guests (type 0x0D with a guest name key: legolas, gimli, aragorn,
-    gandalf, faramir, eowyn, eomer, theoden, treebeard, haldir) count as allies: "Бой. Uruk-hai Berserker 1 ... С вами
-    сражается Legolas", Legolas's turn says his name, not "Ход врага"; ladders met under the cursor are followed
-    ("BATTLE extra", "Uruk-hai Ladder: урон 175, разрушена"); a question with answers is always spoken, even again
-    within 5 minutes, and its cursor's answer with it ("MENU popup again"); Gamling's question + "Yes" spoken.
   - DONE, built, NOT yet seen live: "Новый враг: ..." for reinforcements (a new actor in the table, or a dead one's
     place back at full health); "Бой." lists only living enemies; battle summary skips stale dead; "Задание
     выполнено: <quest>" from the quest state bytes (1 to 4 changes at once; the siege's stage change made 5 and 9
@@ -73,20 +68,8 @@ Status is one of: to do, in progress, done, blocked (with the reason).
     (3) camera-to-waypoint key (player's idea); (4) story order (trigger enabled state); (5) 22 minimaps;
     (6) speak the Use Item confirm box.
 
-- Recon (game-recon): done for the port (2026-11-28). Verdict: GOOD, far better than PCSX2. The port is open source
-  and built on the player's PC, so the mod can live inside it: BozoEngine's override registry
-  (bozo::port::Registry::registerFunction(guest address, handler)) runs our C++ on the game thread at any game function,
-  with full RAM access, and can call the game's own functions. Every registered address must be in
-  runtime\*.cpp as a literal (tools\tta_overrides_list.py feeds the recompiler), so a new hook address needs a rebuild
-  (incremental, minutes), not a new port.
-- Injection (inject): done by Claude 2026-11-28, waiting for the player's launch. Route: loader built into tta.exe
-  (port_mod\runtime\tta_access.cpp + tta_access_api.h, put in by port_mod\apply_patch.py, which also patches
-  tta_port.cpp (installAccess after installDebug), tta_main.cpp (accessSetRam, accessWrapPad) and lists our files
-  in source\release_files.txt). The loader is on only when game\access\ exists; it logs to access\loader.log, hooks
-  0x216118 (main loop tick, chained before tta_debug's), 0x190a68 (string lookup) and wraps the controller input,
-  and loads game\access\access.dll from a copy in access\loaded\. Proof (headless and hidden runs): loader.log
-  "hooks: tick 0x216118 (chained), string lookup 0x190a68; 11148 game functions callable", "controller input
-  wrapped", "access.dll loaded (load 1)"; access.log "ThirdAgeAccess build ... loaded (load 1)".
+- Recon (game-recon): done for the port (2026-11-28). Verdict: GOOD, far better than PCSX2. Details: notes/engine.md.
+- Injection (inject): done by Claude 2026-11-28, waiting for the player's launch. Loader route and proof: notes/engine.md.
   - Hot reload PROVEN: tools\deploy.py copied a new build while the game ran; loader.log "reloading access.dll",
     "access.dll loaded (load 2)" within about a second, the dev server answered with the new code.
   - Dev server PROVEN: 127.0.0.1:27150 while access\dev.on exists; tools\tdev.py (ping, state, r32, rf, str,
