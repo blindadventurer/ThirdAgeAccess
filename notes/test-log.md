@@ -140,3 +140,4 @@ One line per in-game test: date, what was tested, result.
   TTA_2D_TRACE=2 and --dump-ram: the minimap's road strips drawn by 0x2ca3ec / 0x2ca698 (rgba 8e946c), the HUD record
   read (zoom 120). Led to the 1/32 shape unit; 23 of 45 minimaps now fit the trails.
 - 2026-12-03 01:18-02:45 (Claude, dev PCSX2, build 01:17:55): Helm's Deep slot 12: guests as allies, ladders, Gamling's question + Yes OK; Osgiliath slot 10: beach fight chain, rooftop/sewers not reachable from the start (story areas), bot stuck in the commander fight; Minas Tirith slot 11: 16 Delete steps through 4 levels, "Задание выполнено" spoken for mt01, mt02.
+- 2026-12-22 23:48-23:50 (Claude, scratch install on a hidden desktop, silent, build 23:47:04 1f78d9991f): setup 0.1.1 update, log collection, two game starts to the memory card check, removal: all passed (notes/release.md).

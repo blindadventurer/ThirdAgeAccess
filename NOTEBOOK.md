@@ -52,8 +52,9 @@ Status is one of: to do, in progress, done, blocked (with the reason).
     Home / PageDown no longer stop a walk; gameMode "battle" while battleActive() and the walking flag is not 1.
   - Open (player: fix in live tests if needed): walker bumping in walls in places; an area attack names only the
     game's aimed target; gameMode reads "battle" for a talk in state 3 (message kind 1).
-- Release and installer: GitHub repository with release v0.1.0 (pre-release) and setup.exe, 2026-12-03
-  (Claude's install test passed; the dialogs with NVDA and another computer not tested yet): notes/release.md.
+- Release and installer: GitHub repository, latest release v0.1.1 (pre-release, 2026-12-22: setup.exe collects the
+  logs into one zip, player's request); the text of the announcement is in "Пост о моде.txt" (the player posts it).
+  NOT tested: the dialogs by ear with NVDA, the folder and file pickers, another computer: notes/release.md.
 
 - 2026-11-30 23:35: LIVE TESTS from now on (player's decision 2026-11-30, see Decisions).
   - GIT since 2026-11-30 23:40 (player's request); remote GitHub origin since 2026-12-03 (see GITHUB above): code,
