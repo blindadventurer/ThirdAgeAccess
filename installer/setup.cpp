@@ -3,13 +3,14 @@
 // It installs that copy into its own folder (the player's own PCSX2 is never touched), copies the player's own
 // BIOS into it (never shipped: Sony's), asks for the player's own US disc image (SLUS-21027, checked inside the
 // image) and makes a desktop shortcut. When already installed: update (keeps memory cards, savestates and the
-// mod's walked maps) or remove.
+// mod's walked maps), collect the logs into one zip for a problem report, or remove.
 // Every question and result is a standard Windows message box, which screen readers read at once.
 // Built on installer\setup.cpp of the Dragon Age projects (same message box style and resource manifest).
 //
 // Command line (for tests): /auto answers every question with its default and shows no window (needs /root:,
 // /bios: and /iso:); /uninstall removes the mod; /root:<folder> /bios:<folder> /iso:<file> replace the choices;
-// /nodesktop makes no desktop shortcut and writes no registry keys.
+// /nodesktop makes no desktop shortcut and writes no registry keys; /logs only collects the logs (the shortcut
+// "Собрать журналы мода" in the install folder runs it), /out:<folder> puts that zip there and not on the desktop.
 // A log is written to %TEMP%\ThirdAgeAccess-setup.log (and to the install folder).
 #include <windows.h>
 #include <shlobj.h>
@@ -17,21 +18,23 @@
 #include <tlhelp32.h>
 #include <shellapi.h>
 #include <psapi.h>
+#include <algorithm>
 #include <string>
 #include <vector>
 
 #define MOD_TITLE L"Third Age Access"
 #define MOD_NAME L"ThirdAgeAccess"
-#define MOD_VERSION L"0.1.0"
+#define MOD_VERSION L"0.1.1"
 #define SHORTCUT_NAME L"Третья эпоха (доступность)"
 #define START_PHRASE L"Третья эпоха: мод доступности загружен."
 #define DEFAULT_ROOT L"C:\\Games\\ThirdAgeAccess"
 #define REG_KEY L"Software\\ThirdAgeAccess"
 #define UNINSTALL_KEY L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\ThirdAgeAccess"
+#define ISSUES_URL L"https://github.com/blindadventurer/ThirdAgeAccess/issues"
 #define DISC_SERIAL "SLUS_210.27"
 
-static bool g_ru = true, g_auto = false, g_uninstall = false, g_noDesktop = false;
-static std::wstring g_rootArg, g_biosArg, g_isoArg;
+static bool g_ru = true, g_auto = false, g_uninstall = false, g_noDesktop = false, g_logs = false;
+static std::wstring g_rootArg, g_biosArg, g_isoArg, g_outArg;
 static std::vector<std::wstring> g_log;
 
 static void Log(const std::wstring& s) { g_log.push_back(s); }
@@ -662,6 +665,8 @@ static int Install(const std::wstring& root, bool update, std::wstring iso) {
     MakeShortcut(root + L"\\" SHORTCUT_NAME L".lnk", host, args, root + L"\\pcsx2", root + L"\\pcsx2\\pcsx2-qt.exe", desc);
     bool desktop = g_noDesktop || MakeShortcut(DesktopLink(), host, args, root + L"\\pcsx2", root + L"\\pcsx2\\pcsx2-qt.exe", desc);
     SelfCopy(root);
+    MakeShortcut(root + L"\\" + T(L"Собрать журналы мода", L"Collect mod logs") + L".lnk", root + L"\\" MOD_NAME L"-setup.exe", L"/logs", root,
+                 root + L"\\" MOD_NAME L"-setup.exe", T(L"Собрать журналы мода в архив на рабочем столе", L"Collect the mod's logs into an archive on the desktop"));
     WriteRegistry(root, iso);
 
     std::wstring report = (update ? T(L"Мод обновлён в папке:\n", L"The mod is updated in the folder:\n")
@@ -670,8 +675,8 @@ static int Install(const std::wstring& root, bool update, std::wstring iso) {
     report += T(L"\n\nЗапускайте игру ярлыком «", L"\n\nStart the game with the shortcut \"") + SHORTCUT_NAME +
               (desktop ? T(L"» на рабочем столе", L"\" on the desktop") : T(L"» в папке установки", L"\" in the install folder")) +
               T(L". При запуске прозвучит «", L". At start you hear \"") + START_PHRASE +
-              T(L"».\n\nЧтобы обновить или удалить мод, запустите этот установщик ещё раз или удалите программу в параметрах Windows. Приятной игры!",
-                L"\".\n\nTo update or remove the mod, run this setup again or uninstall it in Windows settings. Have fun!");
+              T(L"».\n\nЧтобы обновить или удалить мод или собрать журналы для сообщения об ошибке, запустите этот установщик ещё раз. Удалить можно и в параметрах Windows. Приятной игры!",
+                L"\".\n\nTo update or remove the mod or to collect the logs for a problem report, run this setup again. It can also be uninstalled in Windows settings. Have fun!");
     Tell(report);
     return 0;
 }
@@ -711,15 +716,303 @@ static int Uninstall(const std::wstring& root) {
     return 0;
 }
 
+// Adds this run to the setup log: a later run must not wipe the record of the installation.
+static void AppendLog(const std::wstring& file, const std::string& text) {
+    std::string old;
+    std::wstring err;
+    if (FileExists(file)) ReadAll(file, old);
+    if (old.size() > 256 * 1024) old.erase(0, old.find('\n', old.size() - 256 * 1024) + 1);
+    old += (old.empty() ? "" : "\r\n") + text;
+    WriteAll(file, old.data(), old.size(), err);
+}
+
 static void WriteLog(const std::wstring& root) {
     std::string text;
     for (const std::wstring& l : g_log) text += Narrow(l) + "\r\n";
-    std::wstring err, temp = Env(L"TEMP");
-    if (!temp.empty()) WriteAll(temp + L"\\" MOD_NAME L"-setup.log", text.data(), text.size(), err);
-    if (!root.empty() && DirExists(root + L"\\pcsx2")) WriteAll(root + L"\\" MOD_NAME L"-setup.log", text.data(), text.size(), err);
+    std::wstring temp = Env(L"TEMP");
+    if (!temp.empty()) AppendLog(temp + L"\\" MOD_NAME L"-setup.log", text);
+    if (!root.empty() && DirExists(root + L"\\pcsx2")) AppendLog(root + L"\\" MOD_NAME L"-setup.log", text);
 }
 
 static bool Installed(const std::wstring& root) { return !root.empty() && FileExists(root + L"\\pcsx2\\host\\pcsx2_host.exe"); }
+
+// ---------------------------------------------------------------- collecting the logs
+
+// One zip on the desktop with what is needed to find a problem: the mod's logs of the last starts, the host's and
+// the emulator's logs, crash reports, the setup log, the emulator settings and a short description of the
+// installation. Nothing is sent anywhere. The Windows user name is taken out of every path, and lines of the
+// emulator settings that may hold a sign-in are left out.
+
+struct ZipEntry { std::string name; DWORD crc, size, offset; };
+
+struct Zip {
+    std::string data;
+    std::vector<ZipEntry> entries;
+    WORD time = 0, date = 0;
+
+    static DWORD Crc(const std::string& s) {
+        static DWORD table[256];
+        if (!table[1])
+            for (DWORD i = 0; i < 256; ++i) {
+                DWORD c = i;
+                for (int k = 0; k < 8; ++k) c = c & 1 ? 0xEDB88320u ^ (c >> 1) : c >> 1;
+                table[i] = c;
+            }
+        DWORD c = 0xFFFFFFFFu;
+        for (unsigned char b : s) c = table[(c ^ b) & 0xFF] ^ (c >> 8);
+        return ~c;
+    }
+    static void P2(std::string& o, DWORD v) { o += (char)v; o += (char)(v >> 8); }
+    static void P4(std::string& o, DWORD v) { P2(o, v & 0xFFFF); P2(o, v >> 16); }
+    // The fields the local and the central header share: flags (0x800 = UTF-8 names), stored, time, date, sizes.
+    void Common(std::string& o, const ZipEntry& e) const {
+        P2(o, 20); P2(o, 0x800); P2(o, 0); P2(o, time); P2(o, date);
+        P4(o, e.crc); P4(o, e.size); P4(o, e.size); P2(o, (DWORD)e.name.size()); P2(o, 0);
+    }
+    void Add(const std::string& name, const std::string& body) {
+        ZipEntry e = {name, Crc(body), (DWORD)body.size(), (DWORD)data.size()};
+        P4(data, 0x04034B50); Common(data, e);
+        data += name;
+        data += body;
+        entries.push_back(e);
+    }
+    void Finish() {
+        DWORD start = (DWORD)data.size();
+        for (const ZipEntry& e : entries) {
+            P4(data, 0x02014B50); P2(data, 20); Common(data, e);
+            P2(data, 0); P2(data, 0); P2(data, 0); P4(data, 0); P4(data, e.offset);
+            data += e.name;
+        }
+        DWORD size = (DWORD)data.size() - start;
+        P4(data, 0x06054B50); P2(data, 0); P2(data, 0);
+        P2(data, (DWORD)entries.size()); P2(data, (DWORD)entries.size());
+        P4(data, size); P4(data, start); P2(data, 0);
+    }
+};
+
+// Reads a log that the running game may still be writing. Of a very long one: the first and the last part.
+static bool ReadLog(const std::wstring& p, std::string& out) {
+    const LONGLONG head = 1 << 20, tail = 7 << 20;
+    HANDLE h = CreateFileW(p.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, 0, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    LARGE_INTEGER size;
+    bool ok = GetFileSizeEx(h, &size) != 0;
+    auto part = [&](LONGLONG off, LONGLONG n) {
+        std::string s((size_t)n, '\0');
+        if (n && !ReadAt(h, (unsigned long long)off, &s[0], (DWORD)n)) ok = false;
+        return s;
+    };
+    if (ok) {
+        if (size.QuadPart <= head + tail) out = part(0, size.QuadPart);
+        else out = part(0, head) + "\r\n\r\n===== the middle of this long log is left out =====\r\n\r\n" + part(size.QuadPart - tail, tail);
+    }
+    CloseHandle(h);
+    return ok;
+}
+
+// Takes the Windows user name out of paths: whatever follows "\Users\", and any other folder named as the user.
+static std::string HideUser(const std::string& text) {
+    std::wstring w = Widen(text), low = Lower(w), out;
+    std::vector<std::wstring> names;
+    wchar_t user[256];
+    DWORD n = 256;
+    if (GetUserNameW(user, &n) && user[0]) names.push_back(Lower(user));
+    std::wstring leaf = Lower(FileName(Trim(Env(L"USERPROFILE"))));
+    if (!leaf.empty() && (names.empty() || names[0] != leaf)) names.push_back(leaf);
+    auto slash = [](wchar_t c) { return c == L'\\' || c == L'/'; };
+    std::wstring component;  // the previous path component
+    out.reserve(w.size());
+    for (size_t i = 0; i < w.size();) {
+        if (!slash(w[i])) { out += w[i++]; continue; }
+        size_t b = i;
+        while (b < w.size() && slash(w[b])) ++b;
+        size_t e = b;
+        while (e < w.size() && !wcschr(L"\\/\"'<>|:*?\r\n\t", w[e])) ++e;
+        bool hide = component == L"users" && e > b;
+        std::wstring part = low.substr(b, e - b);
+        for (const std::wstring& name : names) hide = hide || part == name;
+        out.append(w, i, b - i);
+        if (hide) out += L"USER";
+        else out.append(w, b, e - b);
+        component = e < w.size() && slash(w[e]) ? part : L"";
+        i = e;
+    }
+    return Narrow(out);
+}
+
+// The emulator settings without the achievements section and without any line that may hold a sign-in.
+static std::string SafeIni(const std::string& ini) {
+    std::string out;
+    bool skip = false;
+    for (size_t pos = 0; pos < ini.size();) {
+        size_t end = ini.find('\n', pos);
+        end = end == std::string::npos ? ini.size() : end + 1;
+        std::string line = ini.substr(pos, end - pos);
+        pos = end;
+        std::wstring low = Lower(Widen(line));
+        if (!low.empty() && low[0] == L'[') skip = low.compare(0, 14, L"[achievements]") == 0;
+        if (skip) continue;
+        bool secret = false;
+        for (const wchar_t* word : {L"token", L"password", L"username", L"secret", L"login"}) secret = secret || low.find(word) != std::wstring::npos;
+        if (!secret) out += line;
+    }
+    return out;
+}
+
+struct Found { std::wstring path, name; unsigned long long size, time; };
+
+// The files of a folder that match a pattern, newest first.
+static std::vector<Found> Matching(const std::wstring& dir, const wchar_t* pattern) {
+    std::vector<Found> list;
+    WIN32_FIND_DATAW fd;
+    HANDLE h = FindFirstFileW((dir + L"\\" + pattern).c_str(), &fd);
+    if (h == INVALID_HANDLE_VALUE) return list;
+    do {
+        if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) continue;
+        list.push_back({dir + L"\\" + fd.cFileName, fd.cFileName, ((unsigned long long)fd.nFileSizeHigh << 32) | fd.nFileSizeLow,
+                        ((unsigned long long)fd.ftLastWriteTime.dwHighDateTime << 32) | fd.ftLastWriteTime.dwLowDateTime});
+    } while (FindNextFileW(h, &fd));
+    FindClose(h);
+    std::sort(list.begin(), list.end(), [](const Found& a, const Found& b) { return a.time > b.time; });
+    return list;
+}
+
+static std::wstring TimeText(unsigned long long t) {
+    FILETIME ft = {(DWORD)t, (DWORD)(t >> 32)}, local;
+    SYSTEMTIME s;
+    wchar_t buf[64];
+    if (!FileTimeToLocalFileTime(&ft, &local) || !FileTimeToSystemTime(&local, &s)) return L"?";
+    swprintf_s(buf, L"%04d-%02d-%02d %02d:%02d:%02d", s.wYear, s.wMonth, s.wDay, s.wHour, s.wMinute, s.wSecond);
+    return buf;
+}
+
+// The installation in words: versions, what is in place, which screen reader runs.
+static std::string Describe(const std::wstring& root, const std::wstring& now) {
+    std::wstring s = std::wstring(MOD_TITLE) + L" logs, collected " + now + L"\r\nSetup version: " MOD_VERSION L"\r\n";
+    std::wstring version = RegString(HKEY_CURRENT_USER, REG_KEY, L"Version");
+    s += L"Installed version: " + (version.empty() ? std::wstring(L"unknown") : version) + L"\r\n";
+    typedef LONG(WINAPI * GetVer)(OSVERSIONINFOW*);
+    OSVERSIONINFOW os = {sizeof os};
+    HMODULE nt = GetModuleHandleW(L"ntdll.dll");
+    GetVer ver = nt ? (GetVer)(void*)GetProcAddress(nt, "RtlGetVersion") : nullptr;
+    if (ver && ver(&os) == 0)
+        s += L"Windows: " + std::to_wstring(os.dwMajorVersion) + L"." + std::to_wstring(os.dwMinorVersion) + L"." + std::to_wstring(os.dwBuildNumber) + L"\r\n";
+    s += std::wstring(L"Windows language: ") + (g_ru ? L"Russian" : L"other") + L"\r\n";
+    s += std::wstring(L"Visual C++ runtime: ") + (HasVcRuntime() ? L"yes" : L"NOT FOUND") + L"\r\n";
+    std::wstring readers;
+    HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (snap != INVALID_HANDLE_VALUE) {
+        PROCESSENTRY32W pe = {sizeof pe};
+        for (BOOL ok = Process32FirstW(snap, &pe); ok; ok = Process32NextW(snap, &pe))
+            for (const wchar_t* r : {L"nvda.exe", L"jfw.exe", L"narrator.exe"})
+                if (_wcsicmp(pe.szExeFile, r) == 0) readers += std::wstring(readers.empty() ? L"" : L", ") + r;
+        CloseHandle(snap);
+    }
+    s += L"Screen reader running: " + (readers.empty() ? std::wstring(L"none of NVDA, JAWS, Narrator") : readers) + L"\r\n";
+    if (!Installed(root)) return Narrow(s + L"The mod is NOT installed.\r\n");
+    s += L"Install folder: " + root + L"\r\nGame running now: " + (RunningHere(root) ? L"yes" : L"no") + L"\r\n";
+    std::wstring iso = RegString(HKEY_CURRENT_USER, REG_KEY, L"DiscImage");
+    if (iso.empty()) s += L"Disc image: not recorded\r\n";
+    else {
+        std::string serial;
+        int c = FileExists(iso) ? CheckDisc(iso, serial) : -2;
+        s += L"Disc image: " + iso + (c == 1 ? L" (right edition)" : c == -2 ? L" (FILE NOT FOUND)" : c == -1 ? L" (cannot be checked)" : L" (ANOTHER DISC: " + Widen(serial) + L")") + L"\r\n";
+    }
+    std::wstring bios = root + L"\\pcsx2\\bios";
+    for (const std::wstring& b : BiosFiles(bios)) s += L"BIOS: " + b + L", region " + BiosRegion(bios + L"\\" + b) + L"\r\n";
+    s += L"\r\nFiles:\r\n";
+    for (const wchar_t* dir : {L"\\pcsx2\\access", L"\\pcsx2\\access\\bugs", L"\\pcsx2\\host", L"\\pcsx2\\memcards", L"\\pcsx2\\sstates"})
+        for (const Found& f : Matching(root + dir, L"*"))
+            s += std::wstring(dir + 1) + L"\\" + f.name + L", " + std::to_wstring(f.size) + L" bytes, " + TimeText(f.time) + L"\r\n";
+    s += std::wstring(L"xinput1_3.dll: ") + (FileExists(root + L"\\pcsx2\\xinput1_3.dll") ? L"yes" : L"NOT FOUND") + L"\r\n";
+    s += L"Level maps: " + std::to_wstring(Matching(root + L"\\pcsx2\\access\\maps", L"*").size()) + L" files\r\n";
+    return Narrow(s);
+}
+
+static int CollectLogs(const std::wstring& root) {
+    SYSTEMTIME st;
+    GetLocalTime(&st);
+    wchar_t stamp[64], file[64];
+    swprintf_s(stamp, L"%04d-%02d-%02d %02d:%02d:%02d", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
+    swprintf_s(file, L"%04d-%02d-%02d_%02d-%02d-%02d", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond);
+
+    Zip zip;
+    zip.time = (WORD)(st.wHour << 11 | st.wMinute << 5 | st.wSecond / 2);
+    zip.date = (WORD)((st.wYear - 1980) << 9 | st.wMonth << 5 | st.wDay);
+    int logs = 0;
+    std::wstring unread;
+    bool played = false;
+    auto add = [&](const std::wstring& path, const std::string& name) {
+        std::string body;
+        if (!FileExists(path)) return false;
+        if (!ReadLog(path, body)) { unread += L"\n" + path; return false; }
+        zip.Add(name, HideUser(body));
+        ++logs;
+        return true;
+    };
+
+    if (Installed(root)) {
+        std::wstring pcsx2 = root + L"\\pcsx2";
+        for (const Found& f : Matching(pcsx2 + L"\\access", L"*.log")) {
+            bool ok = add(f.path, "access/" + Narrow(f.name));
+            played = played || (ok && Lower(f.name) == L"access.log");
+        }
+        for (const Found& f : Matching(pcsx2 + L"\\logs", L"*.txt")) add(f.path, "emulator/" + Narrow(f.name));
+        for (const Found& f : Matching(pcsx2, L"*crash*.txt")) add(f.path, "emulator/" + Narrow(f.name));
+        std::string ini;
+        if (ReadLog(pcsx2 + L"\\inis\\PCSX2.ini", ini)) zip.Add("emulator/PCSX2.ini", HideUser(SafeIni(ini)));
+    }
+    if (!add(root + L"\\" MOD_NAME L"-setup.log", "setup.log")) add(Env(L"TEMP") + L"\\" MOD_NAME L"-setup.log", "setup.log");
+    if (!logs) {
+        Tell(T(L"Журналов пока нет: мод не установлен или игра с ним ещё не запускалась.", L"There are no logs yet: the mod is not installed or the game was not started with it."), MB_ICONWARNING);
+        return 1;
+    }
+
+    // Ctrl+Delete in the game leaves a picture of the emulator's state, about 16 MB each: only on the player's word.
+    int states = 0;
+    std::vector<Found> bugs = Matching(root + L"\\pcsx2\\access\\bugs", L"*.p2s");
+    if (bugs.size() > 2) bugs.resize(2);
+    if (!bugs.empty()) {
+        unsigned long long total = 0;
+        for (const Found& b : bugs) total += b.size;
+        int r = Ask(T(L"Есть состояния игры, сохранённые клавишами Ctrl+Delete. Добавить последние в архив? Они помогают повторить ошибку, но увеличат архив примерно на ",
+                      L"There are game states saved with Ctrl+Delete. Add the latest to the archive? They help to repeat the problem, but make the archive larger by about ") +
+                        std::to_wstring((total + 1048575) / 1048576) +
+                        T(L" мегабайт.\n\nДа: добавить.\nНет: только журналы, этого обычно хватает.\nОтмена: выйти.",
+                          L" megabytes.\n\nYes: add them.\nNo: the logs alone, usually enough.\nCancel: quit."),
+                    MB_YESNOCANCEL | MB_ICONQUESTION | MB_DEFBUTTON2, IDNO);
+        if (r == IDCANCEL) return 1;
+        if (r == IDYES)
+            for (const Found& b : bugs) {
+                std::string body;
+                if (b.size < 64u * 1048576 && ReadAll(b.path, body)) { zip.Add("bugs/" + Narrow(b.name), body); ++states; }
+                else unread += L"\n" + b.path;
+            }
+    }
+
+    zip.Add("info.txt", HideUser(Describe(root, stamp) + (unread.empty() ? "" : "\r\nCould not be read:" + Narrow(unread) + "\r\n")));
+    zip.Finish();
+
+    std::wstring name = std::wstring(MOD_NAME L"-logs-") + file + L".zip", err, where;
+    std::wstring desktop = g_outArg.empty() ? Known(FOLDERID_Desktop) : g_outArg;
+    for (const std::wstring& dir : {desktop, root}) {
+        if (dir.empty() || !DirExists(dir)) continue;
+        err.clear();
+        if (WriteAll(dir + L"\\" + name, zip.data.data(), zip.data.size(), err)) { where = dir; break; }
+    }
+    if (where.empty()) {
+        Tell(T(L"Не удалось записать архив с журналами: ", L"Could not write the archive with the logs: ") + err, MB_ICONERROR);
+        return 1;
+    }
+    Log(L"logs: " + where + L"\\" + name + L", " + std::to_wstring(zip.entries.size()) + L" files, " + std::to_wstring(zip.data.size()) + L" bytes");
+    Tell((where == desktop ? T(L"Журналы собраны в архив на рабочем столе:\n", L"The logs are in an archive on the desktop:\n")
+                           : T(L"Журналы собраны в архив в папке установки:\n", L"The logs are in an archive in the install folder:\n")) + name +
+         (played ? L"" : T(L"\n\nЖурнала самой игры в нём нет: игра с модом ещё не запускалась.", L"\n\nIt has no log of the game itself: the game was not started with the mod yet.")) +
+         T(L"\n\nВнутри записи мода и эмулятора за последние запуски, настройки эмулятора и сведения об установке. Ваше имя пользователя Windows из путей убрано. Архив никуда не отправлен: приложите его сами к описанию ошибки.\n\nОписание можно оставить здесь: ",
+           L"\n\nInside: the records of the mod and the emulator for the last starts, the emulator settings and a description of the installation. Your Windows user name is taken out of the paths. The archive was not sent anywhere: attach it to your problem report yourself.\n\nReports are welcome here: ") +
+         ISSUES_URL);
+    return 0;
+}
 
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
     g_ru = PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_RUSSIAN;
@@ -730,6 +1023,8 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
         if (_wcsicmp(a.c_str(), L"/auto") == 0) g_auto = true;
         else if (_wcsicmp(a.c_str(), L"/uninstall") == 0) g_uninstall = true;
         else if (_wcsicmp(a.c_str(), L"/nodesktop") == 0) g_noDesktop = true;
+        else if (_wcsicmp(a.c_str(), L"/logs") == 0) g_logs = true;
+        else if (_wcsnicmp(a.c_str(), L"/out:", 5) == 0) g_outArg = Trim(a.substr(5));
         else if (_wcsnicmp(a.c_str(), L"/root:", 6) == 0) g_rootArg = Trim(a.substr(6));
         else if (_wcsnicmp(a.c_str(), L"/bios:", 6) == 0) g_biosArg = Trim(a.substr(6));
         else if (_wcsnicmp(a.c_str(), L"/iso:", 5) == 0) g_isoArg = Trim(a.substr(5));
@@ -751,20 +1046,37 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
         if (Installed(Parent(self))) root = Parent(self);
     }
     int code = 1;
+    if (g_logs) {
+        code = CollectLogs(root);
+        CoUninitialize();
+        return code;
+    }
     if (Installed(root)) {
         Log(L"installed in " + root);
-        while (RunningHere(root)) {
-            int r = Ask(T(L"Игра с модом сейчас запущена. Закройте эмулятор и нажмите «Повторить».", L"The game with the mod is running. Close the emulator and press Retry."),
-                        MB_RETRYCANCEL | MB_ICONWARNING, IDCANCEL);
-            if (r != IDRETRY) { WriteLog(root); return 1; }
-        }
         int r = g_uninstall ? IDNO
                             : Ask(T(L"Мод ", L"") + MOD_TITLE + T(L" уже установлен в папке:\n", L" is already installed in the folder:\n") + root +
-                                      T(L"\n\nДа: обновить мод (сохранения не тронутся).\nНет: удалить.\nОтмена: выйти.",
-                                        L"\n\nYes: update the mod (saves stay).\nNo: remove it.\nCancel: quit."),
+                                      T(L"\n\nДа: обновить мод (сохранения не тронутся).\nНет: собрать журналы для сообщения об ошибке или удалить мод.\nОтмена: выйти.",
+                                        L"\n\nYes: update the mod (saves stay).\nNo: collect the logs for a problem report, or remove the mod.\nCancel: quit."),
                                   MB_YESNOCANCEL | MB_ICONQUESTION, IDYES);
+        if (r == IDNO && !g_uninstall) {
+            int what = Ask(T(L"Что сделать?\n\nДа: собрать журналы мода в архив на рабочем столе.\nНет: удалить мод.\nОтмена: выйти.",
+                             L"What to do?\n\nYes: collect the mod's logs into an archive on the desktop.\nNo: remove the mod.\nCancel: quit."),
+                           MB_YESNOCANCEL | MB_ICONQUESTION, IDYES);
+            if (what == IDYES) {
+                code = CollectLogs(root);
+                WriteLog(root);
+                CoUninitialize();
+                return code;
+            }
+            if (what != IDNO) r = IDCANCEL;
+        }
+        // The logs can be read while the game runs; its files can not be replaced or removed.
+        while (r != IDCANCEL && RunningHere(root))
+            if (Ask(T(L"Игра с модом сейчас запущена. Закройте эмулятор и нажмите «Повторить».", L"The game with the mod is running. Close the emulator and press Retry."),
+                    MB_RETRYCANCEL | MB_ICONWARNING, IDCANCEL) != IDRETRY)
+                r = IDCANCEL;
         if (r == IDNO) {
-            if (g_uninstall && !g_auto &&
+            if (!g_auto &&
                 Ask(T(L"Удалить ", L"Remove ") + MOD_TITLE + T(L" из папки ", L" from the folder ") + root + L"?", MB_YESNO | MB_ICONQUESTION, IDYES) != IDYES)
                 code = 1;
             else code = Uninstall(root);

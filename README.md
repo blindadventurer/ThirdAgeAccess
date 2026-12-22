@@ -28,7 +28,7 @@ English below.
 
 ## Установка
 
-1. В разделе Releases справа на странице скачайте архив ThirdAgeAccess с номером версии, например ThirdAgeAccess-0.1.0.zip, и распакуйте его. Внутри установщик и README.txt.
+1. В разделе Releases справа на странице скачайте архив ThirdAgeAccess с номером версии, например ThirdAgeAccess-0.1.1.zip, и распакуйте его. Внутри установщик и README.txt.
 2. Запустите ThirdAgeAccess-Setup с номером версии. Windows может предупредить, что издатель неизвестен: у установщика нет платной цифровой подписи. Тогда нажмите «Подробнее», затем «Выполнить в любом случае». Права администратора не нужны.
 3. Установщик задаёт вопросы в обычных окнах с кнопками «Да» и «Нет». Он:
    - ставит отдельную копию PCSX2 с модом, по умолчанию в C:\Games\ThirdAgeAccess; ваш собственный PCSX2 и его сохранения не трогаются;
@@ -43,7 +43,7 @@ English below.
 
 ## Удаление
 
-Запустите установщик ещё раз и на вопрос «Мод уже установлен» ответьте «Нет», или удалите «Third Age Access» в параметрах Windows, раздел «Приложения». Установщик спросит, удалять ли и сохранения.
+Запустите установщик ещё раз, на вопрос «Мод уже установлен» ответьте «Нет», в следующем окне ещё раз «Нет» и подтвердите. Или удалите «Third Age Access» в параметрах Windows, раздел «Приложения». Установщик спросит, удалять ли и сохранения.
 
 ## Клавиши
 
@@ -66,7 +66,17 @@ English below.
 
 ## Если что-то не так
 
-Создайте сообщение во вкладке Issues и приложите журнал мода: папка установки\pcsx2\access\access.log.
+Соберите журналы в один архив и приложите его к сообщению во вкладке Issues. Два способа:
+
+- откройте папку установки (по умолчанию C:\Games\ThirdAgeAccess) и запустите ярлык «Собрать журналы мода»;
+- или запустите установщик ещё раз, на вопрос «Мод уже установлен» ответьте «Нет», а в следующем окне «Да».
+
+На рабочем столе появится архив ThirdAgeAccess-logs с датой и временем. Имя пользователя Windows из путей убрано, сам архив никуда не отправляется. Напишите, где вы были в игре, что нажали, что услышали и чего ждали.
+
+Известные проблемы:
+
+- Местами герой упирается в стены при ходьбе к цели. Нажмите End, чтобы остановиться, и запустите ходьбу снова.
+- Удар по нескольким врагам называет только одну цель.
 
 ## Для разработчиков
 
@@ -92,6 +102,8 @@ An accessibility mod that makes The Lord of the Rings: The Third Age (PlayStatio
 
 Requirements: Windows 10/11 64-bit; the North American disc image (SLUS-21027); your own PlayStation 2 BIOS (Sony's, never shipped, not even by the PCSX2 developers). Your own PCSX2 is not needed: the installer sets up its own portable PCSX2 2.8.2 copy.
 
-Install: download ThirdAgeAccess-X.zip from Releases, run ThirdAgeAccess-Setup-X.exe and answer the message boxes (no administrator rights). It finds your BIOS or asks for its folder, asks for the disc image and checks it, and makes the desktop shortcut "Третья эпоха (доступность)". Run setup again to update or remove.
+Install: download ThirdAgeAccess-X.zip from Releases, run ThirdAgeAccess-Setup-X.exe and answer the message boxes (no administrator rights). It finds your BIOS or asks for its folder, asks for the disc image and checks it, and makes the desktop shortcut "Третья эпоха (доступность)". Run setup again to update, to collect the logs or to remove.
+
+Problems: run the shortcut "Собрать журналы мода" ("Collect mod logs" on a non-Russian Windows) in the install folder, or run setup again and answer No, then Yes. It puts ThirdAgeAccess-logs-<date>.zip on the desktop, with your Windows user name taken out of the paths; nothing is sent anywhere. Attach it to a report in Issues. Known: the hero sometimes bumps into walls on the way to a target (End stops the walk, then start it again); an attack on several enemies names only one target.
 
 Licences: the mod is MIT; PCSX2 is GPL-3.0 (source: https://github.com/PCSX2/pcsx2/tree/v2.8.2); Prism is MPL-2.0.

@@ -100,7 +100,16 @@ extern "C" __declspec(dllexport) int access_init(const AccessHost *host)
     if (!host || host->version != ACCESS_API_VERSION || host->size < offsetof(AccessHost, request_call))
         return 0;
     acc::host = host;
-    // The log starts fresh at the game's start and continues across hot reloads.
+    // The log starts fresh at the game's start and continues across hot reloads. The logs of the three starts before
+    // stay as access.1.log (the latest) to access.3.log: a player who restarts the game after a problem and then
+    // collects the logs (setup.exe /logs) still sends the start where it happened.
+    if (host->loads <= 1)
+    {
+        const std::wstring base = std::wstring(host->dir) + L"access";
+        MoveFileExW((base + L".2.log").c_str(), (base + L".3.log").c_str(), MOVEFILE_REPLACE_EXISTING);
+        MoveFileExW((base + L".1.log").c_str(), (base + L".2.log").c_str(), MOVEFILE_REPLACE_EXISTING);
+        MoveFileExW((base + L".log").c_str(), (base + L".1.log").c_str(), MOVEFILE_REPLACE_EXISTING);
+    }
     acc::logFile = _wfopen((std::wstring(host->dir) + L"access.log").c_str(), host->loads <= 1 ? L"w" : L"a");
     acc::log("ThirdAgeAccess build %s loaded (load %u), game frame %u", ACCESS_BUILD_STAMP, host->loads, acc::gameFrame());
     acc::speechStart();
